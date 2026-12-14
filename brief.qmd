@@ -1,0 +1,595 @@
+---
+title: "Aligned or hedging?"
+subtitle: "China, Iran and North Korea's diplomatic statements toward Russia and Ukraine, 2021–2025"
+author: "Francesco Sanna"
+format:
+  html:
+    embed-resources: true      # one self-contained HTML file
+    page-layout: article
+    include-in-header:
+      text: |
+        <style>
+          .quarto-title-meta-heading { display: none; }            /* no "Author" label */
+          .quarto-title-meta-contents p { font-size: 1.15rem; font-weight: 500; }  /* larger name */
+        </style>
+        <script>
+          // clicking a "see ..." link that points to a collapsed box opens the box
+          document.addEventListener("click", function (e) {
+            var a = e.target.closest('a[href^="#"]');
+            if (!a) return;
+            var t = document.getElementById(a.getAttribute("href").slice(1));
+            if (!t) return;
+            var box = t.closest(".callout") || (t.closest("p") || t).nextElementSibling;
+            if (box && box.classList.contains("callout")) {
+              var body = box.querySelector(".callout-collapse");
+              var head = box.querySelector(".callout-header");
+              if (body) body.classList.add("show");
+              if (head) head.classList.remove("collapsed");
+            }
+          });
+        </script>
+    toc: false
+    fig-width: 10
+    fig-height: 4.5
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r setup}
+# install.packages(c("dplyr", "tidyr", "readr", "ggplot2", "ggrepel", "ggiraph", "knitr"))
+library(dplyr)
+library(tidyr)
+library(readr)
+library(ggplot2)
+library(ggrepel)
+library(ggiraph)
+library(knitr)
+
+res <- readRDS("output/results.rds")
+m   <- res$measures
+war_years <- c("War year 1", "War year 2", "War year 3")
+focal_names <- c(CHN = "China", IRN = "Iran", PRK = "North Korea")
+
+# handy numbers for the text
+n_events_total <- sum(m$n_types)
+n_countries    <- n_distinct(m$speaker[m$n_types > 0])   # same base as n_events_total
+# countries entering the group medians in at least one target-period
+n_in_medians <- n_distinct(m$speaker[m$sufficient & m$group %in% c("pro-Ukrainian", "non-aligned", "pro-Russian") &
+                                       !m$speaker %in% c("RUS", "UKR", "CHN", "IRN", "PRK")])
+precision      <- if (file.exists("output/handcheck_precision.csv"))
+  read_csv("output/handcheck_precision.csv", show_col_types = FALSE) else NULL
+
+# ---- helpers that pull numbers into the text ----
+# (the Findings WORDING is typed by hand: re-read it after every re-run of 02)
+root_main <- isTRUE(res$settings$main_root_only)
+talks_main <- isTRUE(res$settings$main_talks_as_appeal)   # 036-039 counted as appeal?
+nk_ukr_events <- sum(m$n_types[m$speaker == "PRK" & m$target == "UKR"])   # census coverage
+fmt_net <- function(v) if (length(v) == 1 && !is.na(v)) sprintf("%+.2f", v) else "–"
+# a focal country's own value (net, share_appeal, n_types ...) in one cell
+val_of <- function(code, tgt, per, col = "net")
+  m[[col]][m$speaker == code & m$target == tgt & m$period == per]
+net_of <- function(code, tgt, per) fmt_net(val_of(code, tgt, per))
+# the same for the three war years, as "a, b and c"
+nets3  <- function(code, tgt) {
+  v <- sapply(war_years, \(p) net_of(code, tgt, p))
+  paste0(v[1], ", ", v[2], " and ", v[3])
+}
+n3 <- function(code, tgt) {
+  v <- sapply(war_years, \(p) { x <- val_of(code, tgt, p, "n_types"); if (length(x) == 1) x else 0L })
+  paste0(min(v), "–", max(v))
+}
+pct_of <- function(code, tgt, per) {
+  v <- val_of(code, tgt, per, "share_appeal")
+  if (length(v) == 1 && !is.na(v)) sprintf("%.0f%%", 100 * v) else "–"
+}
+# leave-one-out group median for a focal country
+med_of <- function(code, tgt, per, grp) {
+  ml <- res$medians_loo
+  fmt_net(ml$median_net[ml$speaker == code & ml$target == tgt & ml$period == per & ml$group == grp])
+}
+meds3 <- function(code, tgt, grp) {
+  v <- sapply(war_years, \(p) med_of(code, tgt, p, grp))
+  paste0(v[1], ", ", v[2], " and ", v[3])
+}
+# validation numbers
+vg <- res$validation_groups
+n_pass  <- sum(vg$check_passed, na.rm = TRUE)
+n_tests <- sum(!is.na(vg$check_passed))
+vh <- res$validation_hungary
+hu_ukr_cooler <- sum(vh$target == "UKR" & vh$net_Hungary < vh$`net_Other EU (median)`, na.rm = TRUE)
+hu_rus_warmer <- sum(vh$target == "RUS" & vh$net_Hungary > vh$`net_Other EU (median)`, na.rm = TRUE)
+# hand-check precision
+prec_txt <- if (!is.null(precision))
+  paste(sprintf("%s %.0f%%", precision$type, 100 * precision$precision), collapse = ", ") else "[fill in]"
+prec_all <- if (!is.null(precision))
+  sprintf("%.0f%% (%d of %d)", 100 * sum(precision$precision * precision$checked) / sum(precision$checked),
+          round(sum(precision$precision * precision$checked)), sum(precision$checked)) else "[fill in]"
+# North Korea toward Ukraine under the robustness columns
+rob <- res$robustness
+net_rob <- function(code, tgt, per, col) {
+  if (!col %in% names(rob)) return("–")
+  fmt_net(rob[[col]][rob$speaker == code & rob$target == tgt & rob$period == per])
+}
+# a robustness column for one focal country over the war years, as "a, b and c" (percent or count)
+rob3 <- function(code, tgt, col, pct = TRUE) {
+  if (!col %in% names(rob)) return("[run the revised 02]")
+  v <- sapply(war_years, \(p) {
+    x <- rob[[col]][rob$speaker == code & rob$target == tgt & rob$period == p]
+    if (length(x) != 1 || is.na(x)) "–" else if (pct) sprintf("%.0f%%", 100 * x) else as.character(x)
+  })
+  paste0(v[1], ", ", v[2], " and ", v[3])
+}
+# a robustness percentage column over the war years, as a range "a–b%"
+rob_range <- function(code, tgt, col) {
+  if (!col %in% names(rob)) return("[run the revised 02]")
+  x <- sapply(war_years, \(p) { v <- rob[[col]][rob$speaker == code & rob$target == tgt & rob$period == p]; if (length(v) == 1) v else NA })
+  sprintf("%.0f–%.0f%%", 100 * min(x, na.rm = TRUE), 100 * max(x, na.rm = TRUE))
+}
+# median appeal share of a vote group (countries entering the medians; focal countries excluded)
+grp_app <- function(tgt, per, grp) {
+  v <- m$share_appeal[m$sufficient & !m$speaker %in% c("RUS", "UKR", "CHN", "IRN", "PRK") &
+                        m$group == grp & m$target == tgt & m$period == per]
+  if (length(v) > 0) sprintf("%.0f%%", 100 * median(v)) else "–"
+}
+pcts3 <- function(code, tgt) {
+  v <- sapply(war_years, \(p) pct_of(code, tgt, p)); paste0(v[1], ", ", v[2], " and ", v[3])
+}
+grp_app3 <- function(tgt, grp) {
+  v <- sapply(war_years, \(p) grp_app(tgt, p, grp)); paste0(v[1], ", ", v[2], " and ", v[3])
+}
+nk_ukr <- function(col) paste(sapply(war_years, \(p) net_rob("PRK", "UKR", p, col)), collapse = ", ")
+
+# ---- GDELT Mentions confidence check (R/07_confidence_check.R) ----
+# NULL / placeholders until R/07 has been run
+read_if <- function(f) if (file.exists(f)) read_csv(f, show_col_types = FALSE) else NULL
+conf_prec <- read_if("output/handcheck_precision_by_conf.csv")
+conf_rob  <- read_if("output/confidence_robustness.csv")
+# general hand-check sample, best mention: precision at 70+ (hi = TRUE) or below 70,
+# as "x%" or, with counts = TRUE, "x%, k of n"
+conf_split <- function(hi, counts = FALSE) {
+  if (is.null(conf_prec)) return("[run R/07]")
+  d <- conf_prec |> filter(conf_measure == "best mention", set == "General sample",
+                           if (hi) band == "70+" else band %in% c("<50", "50-69"))
+  k <- sum(d$n_correct); n <- sum(d$checked)
+  if (counts) sprintf("%.0f%%, %d of %d", 100 * k / n, as.integer(k), as.integer(n))
+  else sprintf("%.0f%%", 100 * k / n)
+}
+# scan of the confidence check: the lookup file repeats its one estimate on every row,
+# the pull log has one row per month
+conf_gb <- function(f, agg) { d <- read_if(f); if (is.null(d) || !"est_gb" %in% names(d)) NA else agg(d$est_gb) }
+conf_gb_hc   <- conf_gb("data/handcheck/handcheck_confidence.csv", max)
+conf_gb_pull <- conf_gb("data/raw_conf/pull_log_conf.csv", sum)
+```
+
+Code and data: https://github.com/francescosanna/FRACTURE_exercise.
+
+## Research question
+
+The West openly condemned Russia's 2022 invasion of Ukraine, but Russia's partners have been less clear. Supportive statements carry a diplomatic cost, and secondary states often hedge, mixing signals to keep their options open (Kuik, 2008). This brief asks:
+
+> Between 24 February 2021 and 23 February 2025, how did China, Iran and North Korea position themselves in their diplomatic statements toward Russia and Ukraine, relative to third states?
+
+**Bottom line.** All three are supportive of Russia. By war year 3, each is above the abstainer median and at or above the "no" median. Toward Ukraine, only China can be placed, and it appeals to Kyiv. Iran's and North Korea's statements are too sparse or unreliable. These patterns rest on noisy data, as only `r if (!is.null(precision)) sprintf("%.0f%%", 100 * sum(precision$precision * precision$checked) / sum(precision$checked)) else "[fill in]"` of hand-checked events were coded correctly.
+
+## Data and method
+
+**Data.** GDELT 2.0 Events (Leetaru & Schrodt, 2013) between 24 February 2021 and 23 February 2025. A statement is an event coded as a root event by GDELT whose speaker is a government, whose target is coded by GDELT as Ukrainian or Russian, and whose CAMEO code is verbal; self-directed statements are removed. `r format(n_events_total, big.mark = ",")` classified statements from `r n_countries` UN member states fall into four 12-month periods cut on 24 February.
+
+**Statement types.** Verbal CAMEO codes (Schrodt, 2012) are grouped as supportive, appeal/mediation, or critical (see [CAMEO codes](#cameo-codes)). Intent to negotiate or mediate (036–039) `r if (talks_main) "counts as appeal; counting it as supportive" else "counts as supportive; counting it as appeal"` is a robustness check.
+
+**Measures.** The net score is the difference of the percentages of supportive and critical statements, from −1 to +1. The appeal percentage shows how far a country presents itself as a mediator. Every country is shown with its number of statements (N) and days.
+
+**Reference groups.** Groups follow the vote on resolution ES-11/1 (2 March 2022; United Nations General Assembly, 2022): yes (141), abstain (35) and no (5); states absent from the vote are not counted. China, Iran, North Korea, Russia and Ukraine are not counted in the medians. A country needs `r res$settings$min_volume` typed statements to enter a median.
+
+**Uncertainty and validation.** 95% intervals come from a bootstrap that resamples days. Intervals resting on fewer than `r res$settings$min_days` days are flagged. As expected, yes-voters are warmer toward Ukraine and cooler toward Russia than abstainers in `r n_pass` of `r n_tests` period–target pairs`r if (n_pass < n_tests) { f <- vg[!is.na(vg$check_passed) & !vg$check_passed, ]; paste0(" (exception: ", paste(tolower(f$period), "toward", ifelse(f$target == "UKR", "Ukraine", "Russia"), collapse = "; "), ")") } else ""`. It is also checked against a hand-check of `r if (!is.null(precision)) sum(precision$checked) else "[N]"` events read in their source articles. Further robustness checks are in the [Appendix](#appendix).
+
+[]{#cameo-codes}
+
+::: {.callout-note collapse="true"}
+## Details: CAMEO codes, periods, query
+
+```{r}
+read_csv("data/lookup/cameo_types.csv", show_col_types = FALSE) |>
+  kable(col.names = c("CAMEO prefix", "Type", "Meaning"))
+read_csv("data/lookup/periods.csv", show_col_types = FALSE) |> kable()
+```
+
+UN General Assembly votes are a standard measure of alignment (Bailey, Strezhnev & Voeten, 2017). Data queried in the BigQuery sandbox. Full SQL in `sql/01_daily_counts.sql`. Total scan: 12.8 GB for the counts (sum of the 50 monthly dry-run estimates in `data/raw/pull_log.csv`) and 42 GB for the hand-check events. The confidence check (`sql/03_handcheck_confidence.sql`, `sql/04_daily_counts_conf.sql`) scanned `r if (is.na(conf_gb_hc)) "[N]" else sprintf("%.1f", conf_gb_hc)` GB for the hand-checked events and `r if (is.na(conf_gb_pull)) "[N]" else sprintf("%.1f", conf_gb_pull)` GB for the monthly counts. 97% of the targets are the state or its government. The remaining `r 193 - n_countries` UN member states have no classified statements in the data.
+:::
+
+## Findings
+
+```{r map-data}
+# appeal share across both targets, for point size
+appeal_all <- m |> group_by(speaker, period) |>
+  summarise(appeal_share = sum(appeal) / sum(n_types), .groups = "drop")
+
+# Focal and reference countries are shown at any volume; background countries
+# need min_volume (otherwise dozens of tiny states pile up at -1 / +1).
+# Intervals from fewer than min_days days are drawn dotted.
+pts <- m |>
+  filter(n_types > 0, sufficient | focal == 1 | reference_label == 1) |>
+  select(speaker, country_name, group, eu_member, reference_label, focal,
+         period, target, net, ci_low, ci_high, ci_ok, n_types, n_days) |>
+  pivot_wider(names_from = target,
+              values_from = c(net, ci_low, ci_high, ci_ok, n_types, n_days)) |>
+  filter(!is.na(net_UKR), !is.na(net_RUS)) |>
+  left_join(appeal_all, by = c("speaker", "period")) |>
+  mutate(role = case_when(
+           focal == 1 ~ "Focal",
+           reference_label == 1 ~ "Reference",
+           eu_member == 1 ~ "EU",
+           TRUE ~ "Other"),
+         tip = sprintf(paste0("%s (%s)<br>Net toward Ukraine: %.2f (N = %d, %d days)",
+                              "<br>Net toward Russia: %.2f (N = %d, %d days)<br>Appeal share: %.0f%%"),
+                       country_name, group, net_UKR, n_types_UKR, n_days_UKR,
+                       net_RUS, n_types_RUS, n_days_RUS, 100 * appeal_share))
+
+# focal/reference country-periods that cannot be placed (no typed statements
+# toward one of the two targets, or no statements at all), for the note under
+# the map. Built from the vote file, not from m, so a country with no rows at
+# all in a war year is still listed.
+votes <- read_csv("data/lookup/un_vote_es11_1.csv", show_col_types = FALSE)
+not_shown <- votes |>
+  filter(focal == 1 | reference_label == 1) |>
+  select(speaker = country_code, country_name) |>
+  expand_grid(period = levels(m$period)) |>
+  anti_join(pts |> mutate(period = as.character(period)), by = c("speaker", "period"))
+
+lines <- res$ref_lines
+```
+
+```{r cap-map}
+cap_map <- paste0("**Positioning map, all four periods.** Each country's net score (supportive − critical %) toward Ukraine (x) and Russia (y). Coloured triangles: China, Iran and North Korea; size = appeal %, both targets combined; error bars = 95% intervals (dotted: fewer than ", res$settings$min_days, " days). Grey points: reference countries (light grey: EU members). Hollow diamonds: median of each ES-11/1 vote group (see Reference groups). Dashed vertical line: Russia's net score toward Ukraine; dashed horizontal line: Ukraine's net score toward Russia. Hover for N and days. *North Korea's position is unreliable; see the [Critical assessment](#critical-assessment) and [Hand-check details](#hand-check-details).")
+```
+
+```{r fig-map}
+#| fig-cap: !expr cap_map
+d   <- pts
+l   <- lines
+foc <- d |> filter(role == "Focal") |>
+  mutate(artefact = speaker == "PRK",          # x (toward Ukraine) is a coding artefact
+         label = if_else(artefact, paste0(country_name, "*"), country_name),
+         tip = if_else(artefact,
+                       paste0(tip, "<br><b>Toward Ukraine: unreliable (hand-check: 11 of 52 correct, all critical)</b>"),
+                       tip))
+ref <- d |> filter(role == "Reference")
+eu  <- d |> filter(role == "EU")
+
+# one marker per vote group and war year: x = group median toward Ukraine,
+# y = group median toward Russia (from 02_analysis.R; Russia, Ukraine and the
+# three focal countries excluded)
+grp_lab <- c("pro-Ukrainian" = "Yes", "non-aligned" = "Abstain", "pro-Russian" = "No")
+grp <- res$medians_all |>
+  select(period, group, target, median_net, n_countries) |>
+  pivot_wider(names_from = target, values_from = c(median_net, n_countries)) |>
+  filter(!is.na(median_net_UKR), !is.na(median_net_RUS)) |>
+  mutate(label = paste(grp_lab[group], "median"),
+         tip = sprintf("%s median<br>Toward Ukraine: %.2f (%d countries)<br>Toward Russia: %.2f (%d countries)",
+                       group, median_net_UKR, n_countries_UKR, median_net_RUS, n_countries_RUS))
+
+p <- ggplot(d, aes(net_UKR, net_RUS)) +
+  geom_vline(data = filter(l, axis == "x"), aes(xintercept = value),
+             linetype = "dashed", colour = "grey60") +
+  geom_hline(data = filter(l, axis == "y"), aes(yintercept = value),
+             linetype = "dashed", colour = "grey60") +
+  # EU members: faint background dots, no labels, no error bars
+  geom_point_interactive(data = eu, aes(tooltip = tip), colour = "grey80", size = 1) +
+  # group medians: large hollow diamonds in group colours
+  geom_point_interactive(data = grp, aes(median_net_UKR, median_net_RUS, colour = group, tooltip = tip),
+                         shape = 23, fill = "white", size = 4, stroke = 1.1) +
+  geom_text_repel(data = grp, aes(median_net_UKR, median_net_RUS, label = label, colour = group),
+                  size = 2.5, seed = 1, show.legend = FALSE) +
+  # reference countries: small grey points, thin grey labels, no error bars
+  geom_point_interactive(data = ref, aes(tooltip = tip), colour = "grey55", size = 1.6) +
+  geom_text_repel(data = ref, aes(label = country_name), colour = "grey45",
+                  size = 2.4, max.overlaps = 20, seed = 1) +
+  # focal countries: the only bold, coloured points, with error bars
+  geom_errorbar(data = foc, aes(ymin = ci_low_RUS, ymax = ci_high_RUS, linetype = ci_ok_RUS),
+                width = 0, colour = "grey30", linewidth = 0.35) +
+  # North Korea's x bar is drawn dotted, like a low-confidence interval
+  geom_errorbar(data = foc, aes(xmin = ci_low_UKR, xmax = ci_high_UKR,
+                                linetype = ci_ok_UKR & !artefact),
+                orientation = "y", width = 0, colour = "grey30", linewidth = 0.35) +
+  geom_point_interactive(data = foc, aes(tooltip = tip, size = appeal_share, colour = group,
+                                         shape = artefact)) +
+  geom_text_repel(data = foc, aes(label = label, colour = group), fontface = "bold",
+                  size = 3, max.overlaps = 20, seed = 1, show.legend = FALSE) +
+  scale_shape_manual(values = c(`FALSE` = 17, `TRUE` = 2), guide = "none") +
+  facet_wrap(~ period, nrow = 2) +
+  scale_colour_manual(values = c("pro-Ukrainian" = "#2b6cb0", "non-aligned" = "#b7791f",
+                                 "pro-Russian" = "#c53030")) +
+  scale_size_continuous(range = c(1.5, 5), labels = scales::percent) +
+  scale_linetype_manual(values = c(`TRUE` = "solid", `FALSE` = "dotted"), guide = "none") +
+  labs(x = "Net score toward Ukraine", y = "Net score toward Russia",
+       colour = "ES-11/1 vote group", size = "Appeal share") +
+  coord_cartesian(xlim = c(-1, 1), ylim = c(-1, 1)) +
+  theme_minimal(base_size = 10) +
+  theme(legend.position = "bottom", panel.spacing = unit(1, "lines"))
+
+girafe(ggobj = p, width_svg = 9, height_svg = 8)
+```
+
+::: {.callout-note collapse="true"}
+## Statement mix: shares by type, N and days
+
+```{r tab-mix}
+#| tbl-cap: "**Statement mix of the focal countries.** Shares of supportive / appeal / critical statements (over the three types), directional share (statements in the three types rather than neutral codes: 01 except 013, 018 and 019; a low value suggests hedging), and net score with 95% interval. N = typed statements; Days = days with at least one. Small N: read with caution."
+fmt_pct <- function(x) sprintf("%.0f%%", 100 * x)
+m |>
+  filter(focal == 1) |>
+  # keep a row for every country x target x period, even with no statements
+  right_join(expand_grid(speaker = names(focal_names), target = c("UKR", "RUS"),
+                         period = factor(levels(m$period), levels = levels(m$period))),
+             by = c("speaker", "target", "period")) |>
+  mutate(n_types = coalesce(n_types, 0L), n_all = coalesce(n_all, 0L)) |>
+  arrange(match(speaker, names(focal_names)), target, period) |>
+  transmute(
+    Country = focal_names[speaker],
+    Target  = if_else(target == "UKR", "Ukraine", "Russia"),
+    # non-breaking space and hyphen, so "Year 1" and "Build-up" stay on one line
+    Period  = gsub("-", "‑", gsub(" ", " ", sub("War year ", "Year ", as.character(period)))),
+    N       = n_types,
+    Days    = coalesce(n_days, 0L),
+    `Support / Appeal / Critical` = if_else(n_types > 0,
+      paste(fmt_pct(share_support), fmt_pct(share_appeal), fmt_pct(share_critical), sep = " / "),
+      "no typed statements"),
+    # 0% when the country made only untyped statements (010/01x): the strongest hedging signal
+    Directional = if_else(n_all > 0, fmt_pct(directional), "–"),
+    `Net [95% CI]` = if_else(n_types > 0,
+      sprintf("%.2f [%.2f, %.2f]%s", net, ci_low, ci_high,
+              if_else(ci_ok, "", " (few days)")), "–")
+  ) |>
+  # dagger on North Korea toward Ukraine (coding artefact, see note)
+  mutate(`Net [95% CI]` = if_else(Country == "North Korea" & Target == "Ukraine" & `Net [95% CI]` != "–",
+                                  paste0(`Net [95% CI]`, " †"), `Net [95% CI]`)) |>
+  kable()
+```
+
+† Unreliable: the hand-checked codings that hold up are all critical (see the [Critical assessment](#critical-assessment)).
+:::
+
+**China hedges: warm toward Moscow, appeals toward Kyiv.** Toward Russia its net score in war years 1–3 is `r nets3("CHN", "RUS")`, indistinguishable from the abstainer median in years 1 and 2 and above both the abstainer and "no" medians in year 3. Toward Ukraine it scores `r nets3("CHN", "UKR")`, between the abstainer and yes medians in years 2 and 3. About half of its statements toward Ukraine are appeals, against about 30% for abstainers, while toward Russia its appeal share is close to theirs. This contrast depends on how 036–039 are coded (see the [robustness checks](#robustness)).
+
+**Iran is close to the "no" group toward Russia, with few statements toward Ukraine.** Toward Russia it scores `r nets3("IRN", "RUS")` in war years 1–3. This is indistinguishable from the "no" median in years 1 and 2 and above it in year 3, and above the abstainer median in years 1 and 3. Toward Ukraine, it is cooler than the abstainers in war year 1 (`r net_of("IRN", "UKR", "War year 1")` against `r med_of("IRN", "UKR", "War year 1", "non-aligned")`) and indistinguishable from the "no" median. In years 2 and 3 its statements are too few (`r val_of("IRN", "UKR", "War year 2", "n_types")` and `r val_of("IRN", "UKR", "War year 3", "n_types")`) to place it. Its lead over the "no" median toward Russia also depends on how 036–039 are coded and on the threshold for entering the medians (see the [robustness checks](#robustness)).
+
+North Korea's score toward Russia goes from `r net_of("PRK", "RUS", "War year 1")` in war year 1 to `r net_of("PRK", "RUS", "War year 2")` in war year 2. Three-month scores put the jump in mid-2023 (see [Timing](#timing)). By war year 3 (`r net_of("PRK", "RUS", "War year 3")`) it is above both the abstainer and the "no" medians (`r med_of("PRK", "RUS", "War year 3", "non-aligned")` and `r med_of("PRK", "RUS", "War year 3", "pro-Russian")`). But both its scores are highly unreliable.
+
+[]{#timing}
+
+::: {.callout-note collapse="true"}
+## Timing: 3-month net scores
+
+Three-month scores put North Korea's jump toward Russia in late May to August 2023 (42 statements, net +0.86), around the Shoigu visit, before the Kim–Putin summit and more than a year before the June 2024 treaty.
+
+```{r fig-timing}
+#| fig-cap: "**Net scores in 3-month bins** from 24 February 2021, four per war year (root events; same rules as the main measure). Faint points: fewer than 10 statements. North Korea toward Ukraine is unreliable (hand-check). Made by `R/04_timing.R`."
+if (file.exists("output/timing_quarterly.png")) {
+  knitr::include_graphics("output/timing_quarterly.png")
+} else cat("Run R/04_timing.R first.")
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Trajectories across all four periods
+
+```{r fig-traj}
+#| fig-height: 4.5
+traj <- pts |> filter(role == "Focal") |> arrange(speaker, period)
+ggplot(traj, aes(net_UKR, net_RUS, colour = country_name)) +
+  geom_path(arrow = arrow(length = unit(2, "mm"), type = "closed")) +
+  geom_point(aes(size = appeal_share)) +
+  geom_text_repel(aes(label = period), size = 2.5, seed = 1, show.legend = FALSE) +
+  coord_cartesian(xlim = c(-1, 1), ylim = c(-1, 1)) +
+  labs(x = "Net score toward Ukraine", y = "Net score toward Russia",
+       colour = NULL, size = "Appeal share") +
+  theme_minimal(base_size = 10)
+```
+:::
+
+## Critical assessment {#critical-assessment}
+
+**GDELT's accuracy is low.** Of `r if (!is.null(precision)) sum(precision$checked) else "[N]"` hand-checked events (mostly Chinese statements, as China dominates the pool), only `r prec_all` were coded correctly (`r prec_txt`), in line with known reliability problems of the GDELT Events data (Hong et al., 2025). The main errors are misattributed speakers, joint statements with Russia read as statements toward it, and missed negation. A full check of North Korea's events found only 15 of 82 codings correct. The ones that hold up are pro-Russian and anti-Ukrainian, but they are too few to pin down its exact score and timing (see [Hand-check details](#hand-check-details)).
+
+**GDELT's Mentions confidence score shows no relation to accuracy.** Hand-checked events with confidence ≥70 were no more often correct (`r conf_split(TRUE, counts = TRUE)`, against `r conf_split(FALSE)` below 70), and keeping only them (about a quarter of the data) leaves the main positions toward Russia and China's hedge unchanged (see [Confidence check](#confidence-check)).
+
+**The intervals understate uncertainty.** The bootstrap covers day-to-day variation, not coding error.
+
+**Coverage is partial.** Each event has one target, so appeals to both sides may be recorded for one only. Bloc statements (EU, BRICS) are not counted. Four yes-voters (Romania, Slovenia, Bosnia and Herzegovina, Montenegro) have no statements in the data. GDELT also leans toward Western media (Office for National Statistics [ONS], 2020).
+
+**To adapt it to FRACTURE:** Triangulating with other datasets may increase accuracy. GKG topic tags could differentiate between different topics to find specific tensions. Temporal Exponential Random Graph Models (including Fritz et al.'s (2025) signed model) may be useful to understand which variables are linked to improving or worsening ties.
+
+[]{#other-limits}
+
+::: {.callout-note collapse="true"}
+## Other limits
+
+- The net score is a summary which hides the mix (a country can reach zero by being both very supportive and very critical), the Statement mix box shows the supportive, critical and appeal shares separately.
+- Type boundaries are a choice, since stated intent to negotiate (036–039) sits between support and appeal.
+- All topics move the score, even if they are unrelated to the war. Therefore, the analysis is on overall ties, not on the conflict itself.
+- Source count only includes sources in the 15-minute update where the event was first seen, so it understates how widely a statement was reported.
+- Sparse data for Iran and North Korea.
+- Thin "no" group, formed solely by Belarus, Syria and Eritrea, and only two of them reach 10 statements in some years.
+- Event counts favor heavily covered days over quiet ones.
+:::
+
+## Appendix: checks and details {#appendix}
+
+::: {.callout-note collapse="true"}
+## Validation
+
+Yes-voters should be warmer toward Ukraine and cooler toward Russia than abstainers.
+
+```{r}
+res$validation_groups |> mutate(across(where(is.numeric), \(x) round(x, 2))) |> kable(caption = "Vote groups: median net scores")
+```
+
+Hungary, a yes-voter, is cooler toward Ukraine than the median of the other EU members in `r hu_ukr_cooler` of 4 periods.
+
+```{r}
+res$validation_hungary |> mutate(across(where(is.numeric), \(x) round(x, 2))) |> kable(caption = "Hungary vs. the median of the other EU members")
+```
+:::
+
+[]{#robustness}
+
+::: {.callout-note collapse="true"}
+## Robustness checks
+
+The conclusions do not change with 010 in the denominator, with state-only targets, or with a median threshold of `r max(res$settings$min_volume_rob)`. With a threshold of `r min(res$settings$min_volume_rob)`, Eritrea enters the "no" group and Iran's war-year-3 score toward Russia becomes indistinguishable from the "no" median rather than above it; the other comparisons hold. Requiring two or more sources leaves too few events to judge Iran and North Korea; China's position toward Russia holds. `r if (talks_main) "Counting 036–039 as supportive instead of appeal raises the focal countries' net scores." else paste0("Counting 036–039 as appeal lowers all three countries' scores toward Russia, and the group medians with them. China's appeal share becomes about as high toward Russia (", rob_range("CHN", "RUS", "appeal_talk"), ") as toward Ukraine (", rob_range("CHN", "UKR", "appeal_talk"), "), and its net score toward Russia falls to ", paste(sapply(war_years, \(p) net_rob("CHN", "RUS", p, "net_talk")), collapse = ", "), ", below the abstainer median in war year 2. Iran's falls to ", paste(sapply(war_years, \(p) net_rob("IRN", "RUS", p, "net_talk")), collapse = ", "), ", below both medians in war year 3, and North Korea's war-year-2 score falls to ", net_rob("PRK", "RUS", "War year 2", "net_talk"), ".")` Using all events instead of root events (including events from background passages, not only those in the lead paragraph) matters only for North Korea toward Ukraine (`r nk_ukr("net_all")` against `r if (root_main) nk_ukr("net_main") else nk_ukr("net_root")`). Counting the EU members other than Hungary as one unit, instead of 26 countries, changes no war-year comparison.
+
+The main measure uses root events only: events GDELT takes from an article's lead paragraph (`IsRootEvent = 1`), dropping those extracted from background passages, where wrong targets and re-reported old events are more common.
+
+```{r}
+# columns adapt to the main rule (root events or all events); missing ones are skipped
+rob_cols <- c(`Net (main)` = "net_main", `Net (≥1 source)` = "net_ns1",
+              `Net (all events)` = "net_all", `Net (root events only)` = "net_root",
+              `Net (≥2 sources)` = "net_ns2", `Net (010 in denominator)` = "net_with010",
+              `Net (state/government targets only)` = "net_state",
+              `Net (036–039 typed the other way)` = "net_talk")
+rob_cols <- rob_cols[!duplicated(rob_cols)]
+if ("net_main" %in% names(rob)) rob_cols <- rob_cols[names(rob_cols) != "Net (≥1 source)"]
+if (root_main) rob_cols <- rob_cols[names(rob_cols) != "Net (root events only)"] else
+  rob_cols <- rob_cols[names(rob_cols) != "Net (all events)"]
+rob |>
+  filter(speaker %in% names(focal_names)) |>
+  select(Country = country_name, Target = target, Period = period, any_of(rob_cols)) |>
+  mutate(across(where(is.numeric), \(x) round(x, 2))) |>
+  kable(caption = "Net scores of the focal countries under other choices")
+```
+
+```{r}
+res$medians_robust |>
+  mutate(Country = focal_names[speaker],
+         cell = sprintf("%.2f (%d)", median_net, n_countries)) |>
+  select(Country, target, period, variant, group, cell) |>
+  pivot_wider(names_from = group, values_from = cell, values_fill = "–") |>
+  arrange(match(Country, focal_names), target, period, variant) |>
+  kable(caption = "Group medians under other choices (leave-one-out; cells: median (number of countries))")
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Leave-one-out group medians
+
+Each cell: the country's net score minus the group's median (number of countries behind the median). Positive = warmer than the group, negative = cooler.
+
+```{r}
+res$medians_loo |>
+  filter(speaker %in% names(focal_names)) |>
+  left_join(m |> select(speaker, target, period, net),
+            by = c("speaker", "target", "period")) |>
+  mutate(gap = net - median_net) |>                     # country minus group median
+  group_by(speaker, target, period) |>
+  mutate(closest = if (all(is.na(gap))) NA_character_
+                   else group[which.min(abs(gap))]) |>
+  ungroup() |>
+  mutate(Country = focal_names[speaker],
+         Target  = if_else(target == "UKR", "Ukraine", "Russia"),
+         cell    = sprintf("%+.2f (%d)", gap, n_countries)) |>
+  select(Country, Target, period, net, closest, group, cell) |>
+  pivot_wider(names_from = group, values_from = cell, values_fill = "–") |>
+  arrange(match(Country, focal_names), Target, period) |>
+  mutate(net = sprintf("%+.2f", net)) |>
+  select(Country, Target, Period = period, Net = net, `Closest group` = closest,
+         any_of(c("non-aligned", "pro-Russian", "pro-Ukrainian"))) |>
+  kable()
+```
+:::
+
+[]{#hand-check-details}
+
+::: {.callout-note collapse="true"}
+## Hand-check details
+
+```{r}
+# read a filled hand-check file (comma- or semicolon-separated, as Excel may save it)
+read_check <- function(f) {
+  if (!file.exists(f)) return(NULL)
+  d <- read_csv(f, show_col_types = FALSE, col_types = cols(.default = "c"))
+  if (!"correct" %in% names(d)) d <- read_csv2(f, show_col_types = FALSE, col_types = cols(.default = "c"))
+  d |> mutate(correct = suppressWarnings(as.integer(correct))) |> filter(!is.na(correct))
+}
+summ <- function(d, label) {
+  if (is.null(d)) return(NULL)
+  d |> group_by(type) |>
+    summarise(checked = n(), correct = sum(correct), .groups = "drop") |>
+    mutate(Check = label, Precision = sprintf("%.0f%%", 100 * correct / checked))
+}
+checks <- bind_rows(
+  if (!is.null(precision)) precision |>
+    transmute(type, checked, correct = round(precision * checked),
+              Check = "Random sample, China/Iran/North Korea (20 per type; one supportive link dead)",
+              Precision = sprintf("%.0f%%", 100 * precision)),
+  summ(read_check("data/handcheck/prk_ukr_census_filled.csv"),
+       "North Korea → Ukraine, every source article of its root events (census, one row per article and type)"),
+  summ(read_check("data/handcheck/prk_rus_filled.csv"),
+       "North Korea → Russia, war years 2–3 (10 per type)")
+)
+if (nrow(checks) > 0) {
+  checks |>
+    select(Check, Type = type, Checked = checked, Correct = correct, Precision) |>
+    kable()
+} else cat("Hand-check not done yet.")
+```
+
+The three checks are reported separately, since the census and the North Korea → Russia sample target specific series, so mixing them with the random sample would distort overall precision.
+
+North Korea → Ukraine: every source article behind its root events (52 article–type pairs covering `r nk_ukr_events` typed root events) was checked. All supportive (18 of 18) and appeal (10 of 10) events were coded incorrectly, and only 46% (11 of 24) of critical ones were correct. The correct ones come from about six episodes (July 2022; April, July and August 2023; August 2024). Many wrong codings mistook support for Russia's war in Ukraine for support of Ukraine.
+
+North Korea → Russia: a sample of 30 events (10 each of supportive, critical and appeal) found only 4 correct, all supportive; none of the critical or appeal codings held up. The errors follow the same patterns as the random sample, plus meetings reported without any diplomatic statement.
+:::
+
+[]{#confidence-check}
+
+::: {.callout-note collapse="true"}
+## Confidence check (GDELT Mentions)
+
+GDELT's Mentions table gives each mention of an event a `Confidence` score (10–100). The best (highest) score over an event's mentions in its first week is used below. Made by `R/07_confidence_check.R`; each hand-check set is reported separately, as above. Intervals are 95% Wilson intervals, suited to small samples.
+
+```{r}
+if (!is.null(conf_prec)) {
+  conf_prec |>
+    filter(conf_measure == "best mention", !grepl("^Pooled", set)) |>
+    transmute(Check = set, Confidence = band, Checked = checked, Correct = n_correct,
+              Precision = sprintf("%.0f%% [%.0f, %.0f]", 100 * precision, 100 * ci_low, 100 * ci_high)) |>
+    kable(caption = "Hand-check precision by confidence of the best mention")
+} else cat("Run R/07_confidence_check.R first.")
+```
+
+```{r}
+if (!is.null(conf_rob)) {
+  conf_rob |>
+    filter(period %in% war_years) |>
+    transmute(Country = focal_names[speaker], Target = if_else(target == "UKR", "Ukraine", "Russia"),
+              Period = period, N = n_types_all, `Net (all)` = sprintf("%+.2f", net_all),
+              `Kept at ≥70` = sprintf("%.0f%%", 100 * kept_conf70),
+              `Net (≥70)` = if_else(is.na(net_conf70), "–", sprintf("%+.2f", net_conf70))) |>
+    kable(caption = "Net scores of the focal countries using only events with confidence ≥70")
+}
+```
+:::
+
+## References
+
+Bailey, M. A., Strezhnev, A., & Voeten, E. (2017). Estimating dynamic state preferences from United Nations voting data. *Journal of Conflict Resolution, 61*(2), 430–456. https://doi.org/10.1177/0022002715595700
+
+Fritz, C., Mehrl, M., Thurner, P. W., & Kauermann, G. (2025). Exponential random graph models for dynamic signed networks: An application to international relations. *Political Analysis, 33*(3), 211–230. https://doi.org/10.1017/pan.2024.21
+
+Hong, D., Fu, Z., Zhang, X., & Pan, Y. (2025). Research on the development and application of the GDELT event database. *Data, 10*(10), 158. https://doi.org/10.3390/data10100158
+
+Kuik, C.-C. (2008). The essence of hedging: Malaysia and Singapore's response to a rising China. *Contemporary Southeast Asia, 30*(2), 159–185.
+
+Leetaru, K., & Schrodt, P. A. (2013). *GDELT: Global data on events, location, and tone, 1979–2012* [Paper presentation]. International Studies Association Annual Convention, San Francisco, CA.
+
+Office for National Statistics. (2020, January 9). *Global Database of Events, Language and Tone (GDELT) data quality note*. https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/deaths/methodologies/globaldatabaseofeventslanguageandtonegdeltdataqualitynote
+
+Schrodt, P. A. (2012). *CAMEO: Conflict and Mediation Event Observations event and actor codebook* (Version 1.1b3). Pennsylvania State University.
+
+United Nations General Assembly. (2022). *Aggression against Ukraine* (A/RES/ES-11/1). https://digitallibrary.un.org/record/3965290
+
+## AI use statement
+
+I used Claude (Anthropic) to help debug and review the R code. The comments in the code were written with AI assistance, to make the scripts easier to follow for external users. All research design, data collection, hand-checking, analysis choices and interpretation are my own.
