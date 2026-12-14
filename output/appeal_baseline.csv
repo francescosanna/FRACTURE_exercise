@@ -1,0 +1,25 @@
+target,period,group,median_appeal,n_countries
+RUS,Build-up,non-aligned,0.4682080924855491,19
+RUS,Build-up,pro-Russian,0.34325821361417547,2
+RUS,Build-up,pro-Ukrainian,0.31756850744192516,52
+RUS,War year 1,non-aligned,0.3968253968253968,23
+RUS,War year 1,pro-Russian,0.3627858627858628,3
+RUS,War year 1,pro-Ukrainian,0.2857142857142857,67
+RUS,War year 2,non-aligned,0.3578167115902965,26
+RUS,War year 2,pro-Russian,0.4213991769547325,3
+RUS,War year 2,pro-Ukrainian,0.3177191166321601,58
+RUS,War year 3,non-aligned,0.33066860465116277,22
+RUS,War year 3,pro-Russian,0.38732084399328764,2
+RUS,War year 3,pro-Ukrainian,0.2879691440439104,52
+UKR,Build-up,non-aligned,0,1
+UKR,Build-up,pro-Russian,0.125,1
+UKR,Build-up,pro-Ukrainian,0.2857620320855615,33
+UKR,War year 1,non-aligned,0.2727272727272727,13
+UKR,War year 1,pro-Russian,0.20171122994652407,2
+UKR,War year 1,pro-Ukrainian,0.24407582938388625,53
+UKR,War year 2,non-aligned,0.3392857142857143,8
+UKR,War year 2,pro-Russian,0.20266174102491238,2
+UKR,War year 2,pro-Ukrainian,0.26222202741006984,48
+UKR,War year 3,non-aligned,0.26666666666666666,5
+UKR,War year 3,pro-Russian,0.2634359209921911,2
+UKR,War year 3,pro-Ukrainian,0.2578426640926641,44

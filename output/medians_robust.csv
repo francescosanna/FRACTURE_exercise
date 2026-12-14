@@ -1,0 +1,344 @@
+speaker,target,period,group,median_net,n_countries,variant
+CHN,RUS,Build-up,non-aligned,0.2058823529411765,19,036-039 as appeal
+CHN,RUS,Build-up,non-aligned,0.3818181818181818,19,EU as one unit
+CHN,RUS,Build-up,non-aligned,0.3818181818181818,19,main (min 10)
+CHN,RUS,Build-up,non-aligned,0.4444444444444444,11,min 25
+CHN,RUS,Build-up,non-aligned,0.3874408828166054,20,min 5
+CHN,RUS,Build-up,pro-Russian,0.24130009910986377,2,036-039 as appeal
+CHN,RUS,Build-up,pro-Russian,0.40187197228628857,2,EU as one unit
+CHN,RUS,Build-up,pro-Russian,0.40187197228628857,2,main (min 10)
+CHN,RUS,Build-up,pro-Russian,0.40187197228628857,2,min 25
+CHN,RUS,Build-up,pro-Russian,0.40187197228628857,2,min 5
+CHN,RUS,Build-up,pro-Ukrainian,-0.09373429385156644,52,036-039 as appeal
+CHN,RUS,Build-up,pro-Ukrainian,0.29104477611940294,33,EU as one unit
+CHN,RUS,Build-up,pro-Ukrainian,0.0398514015535292,52,main (min 10)
+CHN,RUS,Build-up,pro-Ukrainian,0,39,min 25
+CHN,RUS,Build-up,pro-Ukrainian,0.06666666666666665,63,min 5
+CHN,RUS,War year 1,non-aligned,-0.015625,23,036-039 as appeal
+CHN,RUS,War year 1,non-aligned,0.13142857142857145,23,EU as one unit
+CHN,RUS,War year 1,non-aligned,0.13142857142857145,23,main (min 10)
+CHN,RUS,War year 1,non-aligned,0.1964285714285714,15,min 25
+CHN,RUS,War year 1,non-aligned,0.10477678571428573,24,min 5
+CHN,RUS,War year 1,pro-Russian,0.3118811881188118,3,036-039 as appeal
+CHN,RUS,War year 1,pro-Russian,0.35148514851485146,3,EU as one unit
+CHN,RUS,War year 1,pro-Russian,0.35148514851485146,3,main (min 10)
+CHN,RUS,War year 1,pro-Russian,0.3165949651098166,2,min 25
+CHN,RUS,War year 1,pro-Russian,0.35148514851485146,3,min 5
+CHN,RUS,War year 1,pro-Ukrainian,-0.3146067415730337,67,036-039 as appeal
+CHN,RUS,War year 1,pro-Ukrainian,-0.25610617096385,44,EU as one unit
+CHN,RUS,War year 1,pro-Ukrainian,-0.23595505617977525,67,main (min 10)
+CHN,RUS,War year 1,pro-Ukrainian,-0.23214285714285712,49,min 25
+CHN,RUS,War year 1,pro-Ukrainian,-0.2546583850931677,73,min 5
+CHN,RUS,War year 2,non-aligned,0.2934002869440459,26,036-039 as appeal
+CHN,RUS,War year 2,non-aligned,0.4498050682261209,26,EU as one unit
+CHN,RUS,War year 2,non-aligned,0.4498050682261209,26,main (min 10)
+CHN,RUS,War year 2,non-aligned,0.37527716186252774,14,min 25
+CHN,RUS,War year 2,non-aligned,0.42592592592592593,27,min 5
+CHN,RUS,War year 2,pro-Russian,0.3412698412698413,3,036-039 as appeal
+CHN,RUS,War year 2,pro-Russian,0.47058823529411764,3,EU as one unit
+CHN,RUS,War year 2,pro-Russian,0.47058823529411764,3,main (min 10)
+CHN,RUS,War year 2,pro-Russian,0.40335097001763665,2,min 25
+CHN,RUS,War year 2,pro-Russian,0.47058823529411764,3,min 5
+CHN,RUS,War year 2,pro-Ukrainian,-0.2307535392272857,58,036-039 as appeal
+CHN,RUS,War year 2,pro-Ukrainian,-0.09326424870466321,37,EU as one unit
+CHN,RUS,War year 2,pro-Ukrainian,-0.1611111111111111,58,main (min 10)
+CHN,RUS,War year 2,pro-Ukrainian,-0.17322834645669288,43,min 25
+CHN,RUS,War year 2,pro-Ukrainian,-0.12276822276822277,76,min 5
+CHN,RUS,War year 3,non-aligned,0.18914473684210525,22,036-039 as appeal
+CHN,RUS,War year 3,non-aligned,0.2985257985257985,22,EU as one unit
+CHN,RUS,War year 3,non-aligned,0.2985257985257985,22,main (min 10)
+CHN,RUS,War year 3,non-aligned,0.32894736842105265,13,min 25
+CHN,RUS,War year 3,non-aligned,0.32432432432432434,27,min 5
+CHN,RUS,War year 3,pro-Russian,0.17394098020490695,2,036-039 as appeal
+CHN,RUS,War year 3,pro-Russian,0.28434863257839244,2,EU as one unit
+CHN,RUS,War year 3,pro-Russian,0.28434863257839244,2,main (min 10)
+CHN,RUS,War year 3,pro-Russian,0.28434863257839244,2,min 25
+CHN,RUS,War year 3,pro-Russian,0.36915077989601386,3,min 5
+CHN,RUS,War year 3,pro-Ukrainian,-0.20869565217391303,52,036-039 as appeal
+CHN,RUS,War year 3,pro-Ukrainian,0.13333333333333333,33,EU as one unit
+CHN,RUS,War year 3,pro-Ukrainian,-0.13882352941176468,52,main (min 10)
+CHN,RUS,War year 3,pro-Ukrainian,-0.2191011235955056,37,min 25
+CHN,RUS,War year 3,pro-Ukrainian,-0.12132352941176469,70,min 5
+CHN,UKR,Build-up,non-aligned,0.19999999999999996,1,036-039 as appeal
+CHN,UKR,Build-up,non-aligned,0.19999999999999996,1,EU as one unit
+CHN,UKR,Build-up,non-aligned,0.19999999999999996,1,main (min 10)
+CHN,UKR,Build-up,non-aligned,0.21111111111111108,6,min 5
+CHN,UKR,Build-up,pro-Russian,-0.47500000000000003,1,036-039 as appeal
+CHN,UKR,Build-up,pro-Russian,-0.35000000000000003,1,EU as one unit
+CHN,UKR,Build-up,pro-Russian,-0.35000000000000003,1,main (min 10)
+CHN,UKR,Build-up,pro-Russian,-0.35000000000000003,1,min 25
+CHN,UKR,Build-up,pro-Russian,-0.35000000000000003,1,min 5
+CHN,UKR,Build-up,pro-Ukrainian,0.17780748663101603,33,036-039 as appeal
+CHN,UKR,Build-up,pro-Ukrainian,0.2412201768819416,14,EU as one unit
+CHN,UKR,Build-up,pro-Ukrainian,0.3870967741935484,33,main (min 10)
+CHN,UKR,Build-up,pro-Ukrainian,0.3927671370967742,28,min 25
+CHN,UKR,Build-up,pro-Ukrainian,0.3870967741935484,41,min 5
+CHN,UKR,War year 1,non-aligned,0.05555555555555555,13,036-039 as appeal
+CHN,UKR,War year 1,non-aligned,0.39999999999999997,13,EU as one unit
+CHN,UKR,War year 1,non-aligned,0.39999999999999997,13,main (min 10)
+CHN,UKR,War year 1,non-aligned,0.28787878787878796,4,min 25
+CHN,UKR,War year 1,non-aligned,0.39999999999999997,15,min 5
+CHN,UKR,War year 1,pro-Russian,-0.014331550802139048,2,036-039 as appeal
+CHN,UKR,War year 1,pro-Russian,0.02566844919786096,2,EU as one unit
+CHN,UKR,War year 1,pro-Russian,0.02566844919786096,2,main (min 10)
+CHN,UKR,War year 1,pro-Russian,0.02566844919786096,2,min 25
+CHN,UKR,War year 1,pro-Russian,0.02566844919786096,2,min 5
+CHN,UKR,War year 1,pro-Ukrainian,0.24601160261058738,53,036-039 as appeal
+CHN,UKR,War year 1,pro-Ukrainian,0.25316455696202533,31,EU as one unit
+CHN,UKR,War year 1,pro-Ukrainian,0.32512315270935954,53,main (min 10)
+CHN,UKR,War year 1,pro-Ukrainian,0.3486303029340154,44,min 25
+CHN,UKR,War year 1,pro-Ukrainian,0.3457943925233644,71,min 5
+CHN,UKR,War year 2,non-aligned,-0.14285714285714285,8,036-039 as appeal
+CHN,UKR,War year 2,non-aligned,-0.01785714285714285,8,EU as one unit
+CHN,UKR,War year 2,non-aligned,-0.01785714285714285,8,main (min 10)
+CHN,UKR,War year 2,non-aligned,0.015476190476190504,2,min 25
+CHN,UKR,War year 2,non-aligned,0.125,12,min 5
+CHN,UKR,War year 2,pro-Russian,0.29920116194625995,2,036-039 as appeal
+CHN,UKR,War year 2,pro-Russian,0.3260553818951091,2,EU as one unit
+CHN,UKR,War year 2,pro-Russian,0.3260553818951091,2,main (min 10)
+CHN,UKR,War year 2,pro-Russian,0.3260553818951091,2,min 25
+CHN,UKR,War year 2,pro-Russian,0.3260553818951091,2,min 5
+CHN,UKR,War year 2,pro-Ukrainian,0.30009615384615385,48,036-039 as appeal
+CHN,UKR,War year 2,pro-Ukrainian,0.396969696969697,26,EU as one unit
+CHN,UKR,War year 2,pro-Ukrainian,0.396969696969697,48,main (min 10)
+CHN,UKR,War year 2,pro-Ukrainian,0.38743455497382195,39,min 25
+CHN,UKR,War year 2,pro-Ukrainian,0.45858113848768056,54,min 5
+CHN,UKR,War year 3,non-aligned,-0.42105263157894735,5,036-039 as appeal
+CHN,UKR,War year 3,non-aligned,-0.42105263157894735,5,EU as one unit
+CHN,UKR,War year 3,non-aligned,-0.42105263157894735,5,main (min 10)
+CHN,UKR,War year 3,non-aligned,-0.42105263157894735,1,min 25
+CHN,UKR,War year 3,non-aligned,-0.21052631578947367,8,min 5
+CHN,UKR,War year 3,pro-Russian,-0.12270326136885623,2,036-039 as appeal
+CHN,UKR,War year 3,pro-Russian,-0.09680753330271014,2,EU as one unit
+CHN,UKR,War year 3,pro-Russian,-0.09680753330271014,2,main (min 10)
+CHN,UKR,War year 3,pro-Russian,-0.09680753330271014,2,min 25
+CHN,UKR,War year 3,pro-Russian,-0.09680753330271014,2,min 5
+CHN,UKR,War year 3,pro-Ukrainian,0.18045171339563862,44,036-039 as appeal
+CHN,UKR,War year 3,pro-Ukrainian,0.3481481481481481,23,EU as one unit
+CHN,UKR,War year 3,pro-Ukrainian,0.3483164983164983,44,main (min 10)
+CHN,UKR,War year 3,pro-Ukrainian,0.3483164983164983,38,min 25
+CHN,UKR,War year 3,pro-Ukrainian,0.37403421633554085,54,min 5
+IRN,RUS,Build-up,non-aligned,0.2058823529411765,19,036-039 as appeal
+IRN,RUS,Build-up,non-aligned,0.3818181818181818,19,EU as one unit
+IRN,RUS,Build-up,non-aligned,0.3818181818181818,19,main (min 10)
+IRN,RUS,Build-up,non-aligned,0.4444444444444444,11,min 25
+IRN,RUS,Build-up,non-aligned,0.3874408828166054,20,min 5
+IRN,RUS,Build-up,pro-Russian,0.24130009910986377,2,036-039 as appeal
+IRN,RUS,Build-up,pro-Russian,0.40187197228628857,2,EU as one unit
+IRN,RUS,Build-up,pro-Russian,0.40187197228628857,2,main (min 10)
+IRN,RUS,Build-up,pro-Russian,0.40187197228628857,2,min 25
+IRN,RUS,Build-up,pro-Russian,0.40187197228628857,2,min 5
+IRN,RUS,Build-up,pro-Ukrainian,-0.09373429385156644,52,036-039 as appeal
+IRN,RUS,Build-up,pro-Ukrainian,0.29104477611940294,33,EU as one unit
+IRN,RUS,Build-up,pro-Ukrainian,0.0398514015535292,52,main (min 10)
+IRN,RUS,Build-up,pro-Ukrainian,0,39,min 25
+IRN,RUS,Build-up,pro-Ukrainian,0.06666666666666665,63,min 5
+IRN,RUS,War year 1,non-aligned,-0.015625,23,036-039 as appeal
+IRN,RUS,War year 1,non-aligned,0.13142857142857145,23,EU as one unit
+IRN,RUS,War year 1,non-aligned,0.13142857142857145,23,main (min 10)
+IRN,RUS,War year 1,non-aligned,0.1964285714285714,15,min 25
+IRN,RUS,War year 1,non-aligned,0.10477678571428573,24,min 5
+IRN,RUS,War year 1,pro-Russian,0.3118811881188118,3,036-039 as appeal
+IRN,RUS,War year 1,pro-Russian,0.35148514851485146,3,EU as one unit
+IRN,RUS,War year 1,pro-Russian,0.35148514851485146,3,main (min 10)
+IRN,RUS,War year 1,pro-Russian,0.3165949651098166,2,min 25
+IRN,RUS,War year 1,pro-Russian,0.35148514851485146,3,min 5
+IRN,RUS,War year 1,pro-Ukrainian,-0.3146067415730337,67,036-039 as appeal
+IRN,RUS,War year 1,pro-Ukrainian,-0.25610617096385,44,EU as one unit
+IRN,RUS,War year 1,pro-Ukrainian,-0.23595505617977525,67,main (min 10)
+IRN,RUS,War year 1,pro-Ukrainian,-0.23214285714285712,49,min 25
+IRN,RUS,War year 1,pro-Ukrainian,-0.2546583850931677,73,min 5
+IRN,RUS,War year 2,non-aligned,0.2934002869440459,26,036-039 as appeal
+IRN,RUS,War year 2,non-aligned,0.4498050682261209,26,EU as one unit
+IRN,RUS,War year 2,non-aligned,0.4498050682261209,26,main (min 10)
+IRN,RUS,War year 2,non-aligned,0.37527716186252774,14,min 25
+IRN,RUS,War year 2,non-aligned,0.42592592592592593,27,min 5
+IRN,RUS,War year 2,pro-Russian,0.3412698412698413,3,036-039 as appeal
+IRN,RUS,War year 2,pro-Russian,0.47058823529411764,3,EU as one unit
+IRN,RUS,War year 2,pro-Russian,0.47058823529411764,3,main (min 10)
+IRN,RUS,War year 2,pro-Russian,0.40335097001763665,2,min 25
+IRN,RUS,War year 2,pro-Russian,0.47058823529411764,3,min 5
+IRN,RUS,War year 2,pro-Ukrainian,-0.2307535392272857,58,036-039 as appeal
+IRN,RUS,War year 2,pro-Ukrainian,-0.09326424870466321,37,EU as one unit
+IRN,RUS,War year 2,pro-Ukrainian,-0.1611111111111111,58,main (min 10)
+IRN,RUS,War year 2,pro-Ukrainian,-0.17322834645669288,43,min 25
+IRN,RUS,War year 2,pro-Ukrainian,-0.12276822276822277,76,min 5
+IRN,RUS,War year 3,non-aligned,0.18914473684210525,22,036-039 as appeal
+IRN,RUS,War year 3,non-aligned,0.2985257985257985,22,EU as one unit
+IRN,RUS,War year 3,non-aligned,0.2985257985257985,22,main (min 10)
+IRN,RUS,War year 3,non-aligned,0.32894736842105265,13,min 25
+IRN,RUS,War year 3,non-aligned,0.32432432432432434,27,min 5
+IRN,RUS,War year 3,pro-Russian,0.17394098020490695,2,036-039 as appeal
+IRN,RUS,War year 3,pro-Russian,0.28434863257839244,2,EU as one unit
+IRN,RUS,War year 3,pro-Russian,0.28434863257839244,2,main (min 10)
+IRN,RUS,War year 3,pro-Russian,0.28434863257839244,2,min 25
+IRN,RUS,War year 3,pro-Russian,0.36915077989601386,3,min 5
+IRN,RUS,War year 3,pro-Ukrainian,-0.20869565217391303,52,036-039 as appeal
+IRN,RUS,War year 3,pro-Ukrainian,0.13333333333333333,33,EU as one unit
+IRN,RUS,War year 3,pro-Ukrainian,-0.13882352941176468,52,main (min 10)
+IRN,RUS,War year 3,pro-Ukrainian,-0.2191011235955056,37,min 25
+IRN,RUS,War year 3,pro-Ukrainian,-0.12132352941176469,70,min 5
+IRN,UKR,Build-up,non-aligned,0.19999999999999996,1,036-039 as appeal
+IRN,UKR,Build-up,non-aligned,0.19999999999999996,1,EU as one unit
+IRN,UKR,Build-up,non-aligned,0.19999999999999996,1,main (min 10)
+IRN,UKR,Build-up,non-aligned,0.21111111111111108,6,min 5
+IRN,UKR,Build-up,pro-Russian,-0.47500000000000003,1,036-039 as appeal
+IRN,UKR,Build-up,pro-Russian,-0.35000000000000003,1,EU as one unit
+IRN,UKR,Build-up,pro-Russian,-0.35000000000000003,1,main (min 10)
+IRN,UKR,Build-up,pro-Russian,-0.35000000000000003,1,min 25
+IRN,UKR,Build-up,pro-Russian,-0.35000000000000003,1,min 5
+IRN,UKR,Build-up,pro-Ukrainian,0.17780748663101603,33,036-039 as appeal
+IRN,UKR,Build-up,pro-Ukrainian,0.2412201768819416,14,EU as one unit
+IRN,UKR,Build-up,pro-Ukrainian,0.3870967741935484,33,main (min 10)
+IRN,UKR,Build-up,pro-Ukrainian,0.3927671370967742,28,min 25
+IRN,UKR,Build-up,pro-Ukrainian,0.3870967741935484,41,min 5
+IRN,UKR,War year 1,non-aligned,0.05555555555555555,13,036-039 as appeal
+IRN,UKR,War year 1,non-aligned,0.39999999999999997,13,EU as one unit
+IRN,UKR,War year 1,non-aligned,0.39999999999999997,13,main (min 10)
+IRN,UKR,War year 1,non-aligned,0.28787878787878796,4,min 25
+IRN,UKR,War year 1,non-aligned,0.39999999999999997,15,min 5
+IRN,UKR,War year 1,pro-Russian,-0.014331550802139048,2,036-039 as appeal
+IRN,UKR,War year 1,pro-Russian,0.02566844919786096,2,EU as one unit
+IRN,UKR,War year 1,pro-Russian,0.02566844919786096,2,main (min 10)
+IRN,UKR,War year 1,pro-Russian,0.02566844919786096,2,min 25
+IRN,UKR,War year 1,pro-Russian,0.02566844919786096,2,min 5
+IRN,UKR,War year 1,pro-Ukrainian,0.24601160261058738,53,036-039 as appeal
+IRN,UKR,War year 1,pro-Ukrainian,0.25316455696202533,31,EU as one unit
+IRN,UKR,War year 1,pro-Ukrainian,0.32512315270935954,53,main (min 10)
+IRN,UKR,War year 1,pro-Ukrainian,0.3486303029340154,44,min 25
+IRN,UKR,War year 1,pro-Ukrainian,0.3457943925233644,71,min 5
+IRN,UKR,War year 2,non-aligned,-0.14285714285714285,8,036-039 as appeal
+IRN,UKR,War year 2,non-aligned,-0.01785714285714285,8,EU as one unit
+IRN,UKR,War year 2,non-aligned,-0.01785714285714285,8,main (min 10)
+IRN,UKR,War year 2,non-aligned,0.015476190476190504,2,min 25
+IRN,UKR,War year 2,non-aligned,0.125,12,min 5
+IRN,UKR,War year 2,pro-Russian,0.29920116194625995,2,036-039 as appeal
+IRN,UKR,War year 2,pro-Russian,0.3260553818951091,2,EU as one unit
+IRN,UKR,War year 2,pro-Russian,0.3260553818951091,2,main (min 10)
+IRN,UKR,War year 2,pro-Russian,0.3260553818951091,2,min 25
+IRN,UKR,War year 2,pro-Russian,0.3260553818951091,2,min 5
+IRN,UKR,War year 2,pro-Ukrainian,0.30009615384615385,48,036-039 as appeal
+IRN,UKR,War year 2,pro-Ukrainian,0.396969696969697,26,EU as one unit
+IRN,UKR,War year 2,pro-Ukrainian,0.396969696969697,48,main (min 10)
+IRN,UKR,War year 2,pro-Ukrainian,0.38743455497382195,39,min 25
+IRN,UKR,War year 2,pro-Ukrainian,0.45858113848768056,54,min 5
+IRN,UKR,War year 3,non-aligned,-0.42105263157894735,5,036-039 as appeal
+IRN,UKR,War year 3,non-aligned,-0.42105263157894735,5,EU as one unit
+IRN,UKR,War year 3,non-aligned,-0.42105263157894735,5,main (min 10)
+IRN,UKR,War year 3,non-aligned,-0.42105263157894735,1,min 25
+IRN,UKR,War year 3,non-aligned,-0.21052631578947367,8,min 5
+IRN,UKR,War year 3,pro-Russian,-0.12270326136885623,2,036-039 as appeal
+IRN,UKR,War year 3,pro-Russian,-0.09680753330271014,2,EU as one unit
+IRN,UKR,War year 3,pro-Russian,-0.09680753330271014,2,main (min 10)
+IRN,UKR,War year 3,pro-Russian,-0.09680753330271014,2,min 25
+IRN,UKR,War year 3,pro-Russian,-0.09680753330271014,2,min 5
+IRN,UKR,War year 3,pro-Ukrainian,0.18045171339563862,44,036-039 as appeal
+IRN,UKR,War year 3,pro-Ukrainian,0.3481481481481481,23,EU as one unit
+IRN,UKR,War year 3,pro-Ukrainian,0.3483164983164983,44,main (min 10)
+IRN,UKR,War year 3,pro-Ukrainian,0.3483164983164983,38,min 25
+IRN,UKR,War year 3,pro-Ukrainian,0.37403421633554085,54,min 5
+PRK,RUS,Build-up,non-aligned,0.2058823529411765,19,036-039 as appeal
+PRK,RUS,Build-up,non-aligned,0.3818181818181818,19,EU as one unit
+PRK,RUS,Build-up,non-aligned,0.3818181818181818,19,main (min 10)
+PRK,RUS,Build-up,non-aligned,0.4444444444444444,11,min 25
+PRK,RUS,Build-up,non-aligned,0.3874408828166054,20,min 5
+PRK,RUS,Build-up,pro-Russian,0.24130009910986377,2,036-039 as appeal
+PRK,RUS,Build-up,pro-Russian,0.40187197228628857,2,EU as one unit
+PRK,RUS,Build-up,pro-Russian,0.40187197228628857,2,main (min 10)
+PRK,RUS,Build-up,pro-Russian,0.40187197228628857,2,min 25
+PRK,RUS,Build-up,pro-Russian,0.40187197228628857,2,min 5
+PRK,RUS,Build-up,pro-Ukrainian,-0.09373429385156644,52,036-039 as appeal
+PRK,RUS,Build-up,pro-Ukrainian,0.29104477611940294,33,EU as one unit
+PRK,RUS,Build-up,pro-Ukrainian,0.0398514015535292,52,main (min 10)
+PRK,RUS,Build-up,pro-Ukrainian,0,39,min 25
+PRK,RUS,Build-up,pro-Ukrainian,0.06666666666666665,63,min 5
+PRK,RUS,War year 1,non-aligned,-0.015625,23,036-039 as appeal
+PRK,RUS,War year 1,non-aligned,0.13142857142857145,23,EU as one unit
+PRK,RUS,War year 1,non-aligned,0.13142857142857145,23,main (min 10)
+PRK,RUS,War year 1,non-aligned,0.1964285714285714,15,min 25
+PRK,RUS,War year 1,non-aligned,0.10477678571428573,24,min 5
+PRK,RUS,War year 1,pro-Russian,0.3118811881188118,3,036-039 as appeal
+PRK,RUS,War year 1,pro-Russian,0.35148514851485146,3,EU as one unit
+PRK,RUS,War year 1,pro-Russian,0.35148514851485146,3,main (min 10)
+PRK,RUS,War year 1,pro-Russian,0.3165949651098166,2,min 25
+PRK,RUS,War year 1,pro-Russian,0.35148514851485146,3,min 5
+PRK,RUS,War year 1,pro-Ukrainian,-0.3146067415730337,67,036-039 as appeal
+PRK,RUS,War year 1,pro-Ukrainian,-0.25610617096385,44,EU as one unit
+PRK,RUS,War year 1,pro-Ukrainian,-0.23595505617977525,67,main (min 10)
+PRK,RUS,War year 1,pro-Ukrainian,-0.23214285714285712,49,min 25
+PRK,RUS,War year 1,pro-Ukrainian,-0.2546583850931677,73,min 5
+PRK,RUS,War year 2,non-aligned,0.2934002869440459,26,036-039 as appeal
+PRK,RUS,War year 2,non-aligned,0.4498050682261209,26,EU as one unit
+PRK,RUS,War year 2,non-aligned,0.4498050682261209,26,main (min 10)
+PRK,RUS,War year 2,non-aligned,0.37527716186252774,14,min 25
+PRK,RUS,War year 2,non-aligned,0.42592592592592593,27,min 5
+PRK,RUS,War year 2,pro-Russian,0.3412698412698413,3,036-039 as appeal
+PRK,RUS,War year 2,pro-Russian,0.47058823529411764,3,EU as one unit
+PRK,RUS,War year 2,pro-Russian,0.47058823529411764,3,main (min 10)
+PRK,RUS,War year 2,pro-Russian,0.40335097001763665,2,min 25
+PRK,RUS,War year 2,pro-Russian,0.47058823529411764,3,min 5
+PRK,RUS,War year 2,pro-Ukrainian,-0.2307535392272857,58,036-039 as appeal
+PRK,RUS,War year 2,pro-Ukrainian,-0.09326424870466321,37,EU as one unit
+PRK,RUS,War year 2,pro-Ukrainian,-0.1611111111111111,58,main (min 10)
+PRK,RUS,War year 2,pro-Ukrainian,-0.17322834645669288,43,min 25
+PRK,RUS,War year 2,pro-Ukrainian,-0.12276822276822277,76,min 5
+PRK,RUS,War year 3,non-aligned,0.18914473684210525,22,036-039 as appeal
+PRK,RUS,War year 3,non-aligned,0.2985257985257985,22,EU as one unit
+PRK,RUS,War year 3,non-aligned,0.2985257985257985,22,main (min 10)
+PRK,RUS,War year 3,non-aligned,0.32894736842105265,13,min 25
+PRK,RUS,War year 3,non-aligned,0.32432432432432434,27,min 5
+PRK,RUS,War year 3,pro-Russian,0.17394098020490695,2,036-039 as appeal
+PRK,RUS,War year 3,pro-Russian,0.28434863257839244,2,EU as one unit
+PRK,RUS,War year 3,pro-Russian,0.28434863257839244,2,main (min 10)
+PRK,RUS,War year 3,pro-Russian,0.28434863257839244,2,min 25
+PRK,RUS,War year 3,pro-Russian,0.36915077989601386,3,min 5
+PRK,RUS,War year 3,pro-Ukrainian,-0.20869565217391303,52,036-039 as appeal
+PRK,RUS,War year 3,pro-Ukrainian,0.13333333333333333,33,EU as one unit
+PRK,RUS,War year 3,pro-Ukrainian,-0.13882352941176468,52,main (min 10)
+PRK,RUS,War year 3,pro-Ukrainian,-0.2191011235955056,37,min 25
+PRK,RUS,War year 3,pro-Ukrainian,-0.12132352941176469,70,min 5
+PRK,UKR,War year 1,non-aligned,0.05555555555555555,13,036-039 as appeal
+PRK,UKR,War year 1,non-aligned,0.39999999999999997,13,EU as one unit
+PRK,UKR,War year 1,non-aligned,0.39999999999999997,13,main (min 10)
+PRK,UKR,War year 1,non-aligned,0.28787878787878796,4,min 25
+PRK,UKR,War year 1,non-aligned,0.39999999999999997,15,min 5
+PRK,UKR,War year 1,pro-Russian,-0.014331550802139048,2,036-039 as appeal
+PRK,UKR,War year 1,pro-Russian,0.02566844919786096,2,EU as one unit
+PRK,UKR,War year 1,pro-Russian,0.02566844919786096,2,main (min 10)
+PRK,UKR,War year 1,pro-Russian,0.02566844919786096,2,min 25
+PRK,UKR,War year 1,pro-Russian,0.02566844919786096,2,min 5
+PRK,UKR,War year 1,pro-Ukrainian,0.24601160261058738,53,036-039 as appeal
+PRK,UKR,War year 1,pro-Ukrainian,0.25316455696202533,31,EU as one unit
+PRK,UKR,War year 1,pro-Ukrainian,0.32512315270935954,53,main (min 10)
+PRK,UKR,War year 1,pro-Ukrainian,0.3486303029340154,44,min 25
+PRK,UKR,War year 1,pro-Ukrainian,0.3457943925233644,71,min 5
+PRK,UKR,War year 2,non-aligned,-0.14285714285714285,8,036-039 as appeal
+PRK,UKR,War year 2,non-aligned,-0.01785714285714285,8,EU as one unit
+PRK,UKR,War year 2,non-aligned,-0.01785714285714285,8,main (min 10)
+PRK,UKR,War year 2,non-aligned,0.015476190476190504,2,min 25
+PRK,UKR,War year 2,non-aligned,0.125,12,min 5
+PRK,UKR,War year 2,pro-Russian,0.29920116194625995,2,036-039 as appeal
+PRK,UKR,War year 2,pro-Russian,0.3260553818951091,2,EU as one unit
+PRK,UKR,War year 2,pro-Russian,0.3260553818951091,2,main (min 10)
+PRK,UKR,War year 2,pro-Russian,0.3260553818951091,2,min 25
+PRK,UKR,War year 2,pro-Russian,0.3260553818951091,2,min 5
+PRK,UKR,War year 2,pro-Ukrainian,0.30009615384615385,48,036-039 as appeal
+PRK,UKR,War year 2,pro-Ukrainian,0.396969696969697,26,EU as one unit
+PRK,UKR,War year 2,pro-Ukrainian,0.396969696969697,48,main (min 10)
+PRK,UKR,War year 2,pro-Ukrainian,0.38743455497382195,39,min 25
+PRK,UKR,War year 2,pro-Ukrainian,0.45858113848768056,54,min 5
+PRK,UKR,War year 3,non-aligned,-0.42105263157894735,5,036-039 as appeal
+PRK,UKR,War year 3,non-aligned,-0.42105263157894735,5,EU as one unit
+PRK,UKR,War year 3,non-aligned,-0.42105263157894735,5,main (min 10)
+PRK,UKR,War year 3,non-aligned,-0.42105263157894735,1,min 25
+PRK,UKR,War year 3,non-aligned,-0.21052631578947367,8,min 5
+PRK,UKR,War year 3,pro-Russian,-0.12270326136885623,2,036-039 as appeal
+PRK,UKR,War year 3,pro-Russian,-0.09680753330271014,2,EU as one unit
+PRK,UKR,War year 3,pro-Russian,-0.09680753330271014,2,main (min 10)
+PRK,UKR,War year 3,pro-Russian,-0.09680753330271014,2,min 25
+PRK,UKR,War year 3,pro-Russian,-0.09680753330271014,2,min 5
+PRK,UKR,War year 3,pro-Ukrainian,0.18045171339563862,44,036-039 as appeal
+PRK,UKR,War year 3,pro-Ukrainian,0.3481481481481481,23,EU as one unit
+PRK,UKR,War year 3,pro-Ukrainian,0.3483164983164983,44,main (min 10)
+PRK,UKR,War year 3,pro-Ukrainian,0.3483164983164983,38,min 25
+PRK,UKR,War year 3,pro-Ukrainian,0.37403421633554085,54,min 5

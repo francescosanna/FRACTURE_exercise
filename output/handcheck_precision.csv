@@ -1,0 +1,4 @@
+type,checked,precision,n_correct
+appeal,20,0.3,6
+critical,20,0.15,3
+supportive,19,0.47368421052631576,9

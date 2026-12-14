@@ -1,0 +1,69 @@
+target,period,group,median_net,n_countries,variant
+RUS,Build-up,non-aligned,0.38181818181818183,19,all
+RUS,Build-up,pro-Russian,0.40187197228628857,2,all
+RUS,Build-up,pro-Ukrainian,0.03985140155352921,52,all
+RUS,War year 1,non-aligned,0.13142857142857142,23,all
+RUS,War year 1,pro-Russian,0.35148514851485146,3,all
+RUS,War year 1,pro-Ukrainian,-0.23595505617977527,67,all
+RUS,War year 2,non-aligned,0.4498050682261209,26,all
+RUS,War year 2,pro-Russian,0.47058823529411764,3,all
+RUS,War year 2,pro-Ukrainian,-0.1611111111111111,58,all
+RUS,War year 3,non-aligned,0.2985257985257985,22,all
+RUS,War year 3,pro-Russian,0.28434863257839244,2,all
+RUS,War year 3,pro-Ukrainian,-0.1388235294117647,52,all
+UKR,Build-up,non-aligned,0.2,1,all
+UKR,Build-up,pro-Russian,-0.35,1,all
+UKR,Build-up,pro-Ukrainian,0.3870967741935484,33,all
+UKR,War year 1,non-aligned,0.4,13,all
+UKR,War year 1,pro-Russian,0.02566844919786096,2,all
+UKR,War year 1,pro-Ukrainian,0.3251231527093596,53,all
+UKR,War year 2,non-aligned,-0.01785714285714285,8,all
+UKR,War year 2,pro-Russian,0.3260553818951091,2,all
+UKR,War year 2,pro-Ukrainian,0.396969696969697,48,all
+UKR,War year 3,non-aligned,-0.42105263157894735,5,all
+UKR,War year 3,pro-Russian,-0.09680753330271015,2,all
+UKR,War year 3,pro-Ukrainian,0.34831649831649836,44,all
+RUS,Build-up,non-aligned,0.4117647058823529,11,conf50
+RUS,Build-up,pro-Russian,0.42523188474033613,2,conf50
+RUS,Build-up,pro-Ukrainian,-0.03276003276003276,43,conf50
+RUS,War year 1,non-aligned,0.16071428571428573,15,conf50
+RUS,War year 1,pro-Russian,0.21887254901960784,2,conf50
+RUS,War year 1,pro-Ukrainian,-0.25947158524426717,54,conf50
+RUS,War year 2,non-aligned,0.32653061224489793,17,conf50
+RUS,War year 2,pro-Russian,0.38758460582676646,2,conf50
+RUS,War year 2,pro-Ukrainian,-0.2222222222222222,47,conf50
+RUS,War year 3,non-aligned,0.375,13,conf50
+RUS,War year 3,pro-Russian,0.30887415529771767,2,conf50
+RUS,War year 3,pro-Ukrainian,-0.19549929676511954,43,conf50
+UKR,Build-up,pro-Russian,-0.4444444444444444,1,conf50
+UKR,Build-up,pro-Ukrainian,0.34903695991671,28,conf50
+UKR,War year 1,non-aligned,0,3,conf50
+UKR,War year 1,pro-Russian,-0.025438596491228066,2,conf50
+UKR,War year 1,pro-Ukrainian,0.36709150326797385,48,conf50
+UKR,War year 2,pro-Russian,0.3068965517241379,2,conf50
+UKR,War year 2,pro-Ukrainian,0.4114285714285714,39,conf50
+UKR,War year 3,non-aligned,-0.4166666666666667,2,conf50
+UKR,War year 3,pro-Russian,-0.16083916083916083,1,conf50
+UKR,War year 3,pro-Ukrainian,0.3399014778325123,41,conf50
+RUS,Build-up,non-aligned,0.5183098591549296,10,conf70
+RUS,Build-up,pro-Russian,0.2759259259259259,2,conf70
+RUS,Build-up,pro-Ukrainian,0.0625,31,conf70
+RUS,War year 1,non-aligned,0.10416666666666667,9,conf70
+RUS,War year 1,pro-Russian,0.22162162162162163,2,conf70
+RUS,War year 1,pro-Ukrainian,-0.27941176470588236,41,conf70
+RUS,War year 2,non-aligned,0.4,13,conf70
+RUS,War year 2,pro-Russian,0.44942067736185387,2,conf70
+RUS,War year 2,pro-Ukrainian,-0.23904761904761904,38,conf70
+RUS,War year 3,non-aligned,0.3333333333333333,11,conf70
+RUS,War year 3,pro-Russian,0.29804586563307495,2,conf70
+RUS,War year 3,pro-Ukrainian,-0.1727423363711682,36,conf70
+UKR,Build-up,pro-Russian,-0.5205479452054794,1,conf70
+UKR,Build-up,pro-Ukrainian,0.28,21,conf70
+UKR,War year 1,non-aligned,0.009090909090909094,2,conf70
+UKR,War year 1,pro-Russian,-0.21428571428571427,1,conf70
+UKR,War year 1,pro-Ukrainian,0.38461538461538464,43,conf70
+UKR,War year 2,pro-Russian,-0.19148936170212766,1,conf70
+UKR,War year 2,pro-Ukrainian,0.4403642773207991,38,conf70
+UKR,War year 3,non-aligned,-0.36818181818181817,2,conf70
+UKR,War year 3,pro-Russian,-0.2235294117647059,1,conf70
+UKR,War year 3,pro-Ukrainian,0.29807130333138515,39,conf70
