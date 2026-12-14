@@ -163,7 +163,7 @@ conf_gb_hc   <- conf_gb("data/handcheck/handcheck_confidence.csv", max)
 conf_gb_pull <- conf_gb("data/raw_conf/pull_log_conf.csv", sum)
 ```
 
-Code and data: https://github.com/francescosanna/FRACTURE_exercise.
+Code and data: <https://github.com/francescosanna/FRACTURE_exercise>.
 
 ## Research question
 
@@ -242,7 +242,7 @@ lines <- res$ref_lines
 ```
 
 ```{r cap-map}
-cap_map <- paste0("**Positioning map, all four periods.** Each country's net score (supportive − critical %) toward Ukraine (x) and Russia (y). Coloured triangles: China, Iran and North Korea; size = appeal %, both targets combined; error bars = 95% intervals (dotted: fewer than ", res$settings$min_days, " days). Grey points: reference countries (light grey: EU members). Hollow diamonds: median of each ES-11/1 vote group (see Reference groups). Dashed vertical line: Russia's net score toward Ukraine; dashed horizontal line: Ukraine's net score toward Russia. Hover for N and days. *North Korea's position is unreliable; see the [Critical assessment](#critical-assessment) and [Hand-check details](#hand-check-details).")
+cap_map <- paste0("**Positioning map, all four periods.** Each country's net score (supportive − critical %) toward Ukraine (x) and Russia (y). Triangles: China, Iran and North Korea (size = appeal %; bars = 95% intervals, dotted if fewer than ", res$settings$min_days, " days). Grey points: reference countries (light grey: EU). Diamonds: vote-group medians. Dashed lines: Russia's score toward Ukraine (vertical) and Ukraine's toward Russia (horizontal). *Unreliable toward Ukraine.")
 ```
 
 ```{r fig-map}
@@ -353,7 +353,7 @@ m |>
 
 **China hedges: warm toward Moscow, appeals toward Kyiv.** Toward Russia its net score in war years 1–3 is `r nets3("CHN", "RUS")`, indistinguishable from the abstainer median in years 1 and 2 and above both the abstainer and "no" medians in year 3. Toward Ukraine it scores `r nets3("CHN", "UKR")`, between the abstainer and yes medians in years 2 and 3. About half of its statements toward Ukraine are appeals, against about 30% for abstainers, while toward Russia its appeal share is close to theirs. This contrast depends on how 036–039 are coded (see the [robustness checks](#robustness)).
 
-**Iran is close to the "no" group toward Russia, with few statements toward Ukraine.** Toward Russia it scores `r nets3("IRN", "RUS")` in war years 1–3. This is indistinguishable from the "no" median in years 1 and 2 and above it in year 3, and above the abstainer median in years 1 and 3. Toward Ukraine, it is cooler than the abstainers in war year 1 (`r net_of("IRN", "UKR", "War year 1")` against `r med_of("IRN", "UKR", "War year 1", "non-aligned")`) and indistinguishable from the "no" median. In years 2 and 3 its statements are too few (`r val_of("IRN", "UKR", "War year 2", "n_types")` and `r val_of("IRN", "UKR", "War year 3", "n_types")`) to place it. Its lead over the "no" median toward Russia also depends on how 036–039 are coded and on the threshold for entering the medians (see the [robustness checks](#robustness)).
+**Iran is close to the "no" group toward Russia, with few statements toward Ukraine.** Toward Russia it scores `r nets3("IRN", "RUS")` in war years 1–3, never below the "no" median, though its lead in year 3 depends on how 036–039 are coded and on the median threshold (see the [robustness checks](#robustness)). Toward Ukraine it is cooler than the abstainers in war year 1 (`r net_of("IRN", "UKR", "War year 1")` against `r med_of("IRN", "UKR", "War year 1", "non-aligned")`). Later its statements are too few (`r val_of("IRN", "UKR", "War year 2", "n_types")` and `r val_of("IRN", "UKR", "War year 3", "n_types")`) to place it.
 
 North Korea's score toward Russia goes from `r net_of("PRK", "RUS", "War year 1")` in war year 1 to `r net_of("PRK", "RUS", "War year 2")` in war year 2. Three-month scores put the jump in mid-2023 (see [Timing](#timing)). By war year 3 (`r net_of("PRK", "RUS", "War year 3")`) it is above both the abstainer and the "no" medians (`r med_of("PRK", "RUS", "War year 3", "non-aligned")` and `r med_of("PRK", "RUS", "War year 3", "pro-Russian")`). But both its scores are highly unreliable.
 
@@ -397,7 +397,7 @@ ggplot(traj, aes(net_UKR, net_RUS, colour = country_name)) +
 
 **The intervals understate uncertainty.** The bootstrap covers day-to-day variation, not coding error.
 
-**Coverage is partial.** Each event has one target, so appeals to both sides may be recorded for one only. Bloc statements (EU, BRICS) are not counted. Four yes-voters (Romania, Slovenia, Bosnia and Herzegovina, Montenegro) have no statements in the data. GDELT also leans toward Western media (Office for National Statistics [ONS], 2020).
+**Coverage is partial.** Each event has one target, so appeals to both sides may be recorded for one only. Bloc statements (EU, BRICS) are not counted. GDELT also leans toward Western media (Office for National Statistics [ONS], 2020).
 
 **To adapt it to FRACTURE:** Triangulating with other datasets may increase accuracy. GKG topic tags could differentiate between different topics to find specific tensions. Temporal Exponential Random Graph Models (including Fritz et al.'s (2025) signed model) may be useful to understand which variables are linked to improving or worsening ties.
 
@@ -413,6 +413,7 @@ ggplot(traj, aes(net_UKR, net_RUS, colour = country_name)) +
 - Sparse data for Iran and North Korea.
 - Thin "no" group, formed solely by Belarus, Syria and Eritrea, and only two of them reach 10 statements in some years.
 - Event counts favor heavily covered days over quiet ones.
+- Four yes-voters (Romania, Slovenia, Bosnia and Herzegovina, Montenegro) have no statements in the data.
 :::
 
 ## Appendix: checks and details {#appendix}
