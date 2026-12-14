@@ -1,0 +1,31 @@
+type,event_id,event_code,sqldate,speaker_name,target_name,source_url,correct,true_label,note
+appeal,1124851368,46,20230905,NORTH KOREAN,VLADIMIR PUTIN,https://www.express.co.uk/news/world/1809416/Vladimir-Putin-Kim-Jong-un-weapons,0,type,not a statement
+appeal,1167274244,214,20240402,NORTH KOREAN,RUSSIA,https://www.ukrinform.net/rubric-ato/3847360-north-korea-continues-to-supply-weapons-to-russia-pentagon.html,0,speaker,pentagon statement
+appeal,1127370079,46,20230917,NORTH KOREAN,RUSSIAN,https://article.wn.com/view/2023/09/17/North_Korean_state_media_says_Kim_Jong_Un_discussed_arms_coo_b/,0,type,positive (intent to cooperate)
+appeal,1126812923,46,20230914,DPRK,RUSSIA,https://news.online.ua/yuzhnaya-koreya-preduprezhdaet-o-vozmozhnom-voennoy-sdelke-mezhdu-putinym-i-kim-chen-inom_n863982/,0,speaker,south korea concerned
+appeal,1152518557,46,20240119,NORTH KOREA,RUSSIAN,http://www.koreaherald.com/view.php?ud=20240119000422,0,speaker,south korea to unga
+appeal,1126482600,20,20230913,NORTH KOREA,RUSSIAN,https://www.voakorea.com/a/7265608.html,0,speaker,usa 
+appeal,1152157031,46,20240117,DPRK,RUSSIAN,https://www.elpais.cr/2024/01/17/la-reunion-de-putin-y-la-canciller-norcoreana-se-centro-en-las-relaciones-moscu-pyongyang/,0,type,positive
+appeal,1123950308,20,20230831,NORTH KOREAN,RUSSIA,https://portocanal.sapo.pt/noticia/335729,0,speaker,usa
+appeal,1181531334,20,20240613,NORTH KOREAN,RUSSIAN,https://wiadomosci.onet.pl/swiat/tajny-plan-rosji-putin-siega-po-pazdziernikowa-niespodzianke/zgbtbkr,0,speaker,usa
+appeal,1217706806,46,20241227,PYONGYANG,VLADIMIR PUTIN,https://www.hani.co.kr/arti/politics/defense/1175086.html,0,speaker,russia to north korea
+critical,1117608023,111,20230728,NORTH KOREA,RUSSIA,https://www.gujaratsamachar.com/news/international/thousands-of-foreign-troops-are-leaving-ukraine-believe-zelensky-is-turning-them-into-gun-fodder,0,type,not statement; indian outlet criticizing zelensky
+critical,1211403184,112,20241122,DPRK,RUSSIA,https://gazeta.ua/ru/articles/politics/_kim-cen-yn-prigrozil-yadernoj-vojnoj/1200162,0,target,usa
+critical,1204161380,111,20241015,NORTH KOREA,RUSSIA,https://www.fnnews.com/news/202410151631577181,0,type,not statement; south korean outlet critical of north korea
+critical,1205269168,111,20241021,NORTH KOREAN,RUSSIA,https://www.fnnews.com/news/202410211109298841,0,speaker,south korea to north korea
+critical,1126068395,130,20230911,NORTH KOREA,VLADIMIR,http://www.merkur.de/politik/putin-russland-kim-jong-un-nordkorea-treffen-usa-harris-fehler-waffen-92512317.html,0,speaker,usa against russia/nk
+critical,1087736000,112,20230304,NORTH KOREA,RUSSIA,https://www.scmp.com/news/asia/east-asia/article/3212372/north-korea-state-media-accuses-us-vicious-coerciveness-backs-russian-call-probe-pipeline-blast,0,target,usa
+critical,1204189361,111,20241015,NORTH KOREA,RUSSIA,https://www.fnnews.com/news/202410151837247386,0,speaker,south korea criticizing north korea
+critical,1187814381,124,20240718,NORTH KOREA,RUSSIA,https://www.scmp.com/news/asia/east-asia/article/3270902/north-korean-official-drowns-russian-swimming-pond,0,type,not a statement (nk official drowning in russia)
+critical,1136582820,111,20231028,NORTH KOREAN,RUSSIA,https://www.foxnews.com/world/north-korean-foreign-minister-defends-russia-arms-sales-groundless-criticism,0,target,usa and rok
+critical,1183657357,111,20240618,NORTH KOREA,RUSSIA,http://www.koreaherald.com/view.php?ud=20240625050558,0,speaker,south korea
+supportive,1207698806,32,20241102,NORTH KOREA,RUSSIA,https://www.globalsecurity.org/wmd/library/news/dprk/2024/dprk-241101-voa01.htm,1,,
+supportive,1206948136,36,20241029,NORTH KOREA,RUSSIA,https://www.theepochtimes.com/world/north-korean-foreign-minister-heads-to-moscow-amid-claims-of-military-support-for-russia-in-ukraine-war-5749653,0,event,"reports of meeting, no statement"
+supportive,1206884564,36,20241029,NORTH KOREA,RUSSIA,https://en.apa.az/cis-countries/north-korean-foreign-minister-visits-russian-far-east-heading-for-moscow-452041,0,event,"reports of meeting, no statement"
+supportive,1152890131,36,20240121,NORTH KOREAN,VLADIMIR PUTIN,https://www.breakinglatest.news/world/alert-in-the-west-the-north-korean-regime-announced-that-vladimir-putin-is-willing-to-visit-pyongyang-soon/,0,event,"reports of meeting, no statement"
+supportive,1126192813,36,20230911,NORTH KOREA,VLADIMIR PUTIN,https://news.online.ua/u-baydena-prizvali-severnuyu-koreyu-ne-peredavat-oruzhie-rossii_n863839/,0,speaker,usa
+supportive,1126577404,51,20230913,NORTH KOREA,RUSSIA,"https://www.rnz.de/politik/nachrichten_artikel,-Treffen-mit-Putin-Kim-verspricht-Putin-Wir-unterstuetzen-alle-Entscheidungen-_arid,1189094.html",1,,
+supportive,1126580087,32,20230913,NORTH KOREAN,RUSSIAN,https://www.foxnews.com/world/kim-jong-un-vows-full-support-putins-sacred-struggle-arms-meeting,1,,same event as before
+supportive,1117437953,51,20230727,NORTH KOREAN,RUSSIAN,https://www.elpais.com.uy/mundo/rusia-refuerza-alianza-con-corea-del-norte-ministro-ruso-dijo-que-el-kremlin-quiere-mas-acuerdos,0,Speaker,Russia to north korea
+supportive,1240559438,51,20240428,NORTH KOREAN,RUSSIAN,https://www.taipeitimes.com/News/world/archives/2025/04/28/2003835965,1,,Supportive statement while revealing deployment
+supportive,1126760014,36,20230914,NORTH KOREA,RUSSIAN,https://www.lepoint.fr/monde/poutine-a-accepte-une-invitation-de-kim-jong-un-a-se-rendre-en-coree-du-nord-14-09-2023-2535343_24.php,0,event,"reports of meeting, no statement"
