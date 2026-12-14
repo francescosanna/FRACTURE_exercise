@@ -1,0 +1,194 @@
+country_code,country_name,vote_es11_1,group,eu_member,reference_label,focal
+AFG,Afghanistan,yes,pro-Ukrainian,0,0,0
+AGO,Angola,abstain,non-aligned,0,0,0
+ALB,Albania,yes,pro-Ukrainian,0,0,0
+AND,Andorra,yes,pro-Ukrainian,0,0,0
+ARE,United Arab Emirates,yes,pro-Ukrainian,0,0,0
+ARG,Argentina,yes,pro-Ukrainian,0,0,0
+ARM,Armenia,abstain,non-aligned,0,0,0
+ATG,Antigua and Barbuda,yes,pro-Ukrainian,0,0,0
+AUS,Australia,yes,pro-Ukrainian,0,0,0
+AUT,Austria,yes,pro-Ukrainian,1,0,0
+AZE,Azerbaijan,absent,absent,0,0,0
+BDI,Burundi,abstain,non-aligned,0,0,0
+BEL,Belgium,yes,pro-Ukrainian,1,0,0
+BEN,Benin,yes,pro-Ukrainian,0,0,0
+BFA,Burkina Faso,absent,absent,0,0,0
+BGD,Bangladesh,abstain,non-aligned,0,0,0
+BGR,Bulgaria,yes,pro-Ukrainian,1,0,0
+BHR,Bahrain,yes,pro-Ukrainian,0,0,0
+BHS,Bahamas,yes,pro-Ukrainian,0,0,0
+BIH,Bosnia and Herzegovina,yes,pro-Ukrainian,0,0,0
+BLR,Belarus,no,pro-Russian,0,0,0
+BLZ,Belize,yes,pro-Ukrainian,0,0,0
+BOL,Bolivia,abstain,non-aligned,0,0,0
+BRA,Brazil,yes,pro-Ukrainian,0,1,0
+BRB,Barbados,yes,pro-Ukrainian,0,0,0
+BRN,Brunei,yes,pro-Ukrainian,0,0,0
+BTN,Bhutan,yes,pro-Ukrainian,0,0,0
+BWA,Botswana,yes,pro-Ukrainian,0,0,0
+CAF,Central African Republic,abstain,non-aligned,0,0,0
+CAN,Canada,yes,pro-Ukrainian,0,0,0
+CHE,Switzerland,yes,pro-Ukrainian,0,0,0
+CHL,Chile,yes,pro-Ukrainian,0,0,0
+CHN,China,abstain,non-aligned,0,0,1
+CIV,Côte d'Ivoire,yes,pro-Ukrainian,0,0,0
+CMR,Cameroon,absent,absent,0,0,0
+COD,Democratic Republic of the Congo,yes,pro-Ukrainian,0,0,0
+COG,Congo,abstain,non-aligned,0,0,0
+COL,Colombia,yes,pro-Ukrainian,0,0,0
+COM,Comoros,yes,pro-Ukrainian,0,0,0
+CPV,Cape Verde,yes,pro-Ukrainian,0,0,0
+CRI,Costa Rica,yes,pro-Ukrainian,0,0,0
+CUB,Cuba,abstain,non-aligned,0,0,0
+CYP,Cyprus,yes,pro-Ukrainian,1,0,0
+CZE,Czech Republic,yes,pro-Ukrainian,1,0,0
+DEU,Germany,yes,pro-Ukrainian,1,0,0
+DJI,Djibouti,yes,pro-Ukrainian,0,0,0
+DMA,Dominica,yes,pro-Ukrainian,0,0,0
+DNK,Denmark,yes,pro-Ukrainian,1,0,0
+DOM,Dominican Republic,yes,pro-Ukrainian,0,0,0
+DZA,Algeria,abstain,non-aligned,0,0,0
+ECU,Ecuador,yes,pro-Ukrainian,0,0,0
+EGY,Egypt,yes,pro-Ukrainian,0,0,0
+ERI,Eritrea,no,pro-Russian,0,0,0
+ESP,Spain,yes,pro-Ukrainian,1,0,0
+EST,Estonia,yes,pro-Ukrainian,1,0,0
+ETH,Ethiopia,absent,absent,0,0,0
+FIN,Finland,yes,pro-Ukrainian,1,0,0
+FJI,Fiji,yes,pro-Ukrainian,0,0,0
+FRA,France,yes,pro-Ukrainian,1,0,0
+FSM,Micronesia,yes,pro-Ukrainian,0,0,0
+GAB,Gabon,yes,pro-Ukrainian,0,0,0
+GBR,United Kingdom,yes,pro-Ukrainian,0,0,0
+GEO,Georgia,yes,pro-Ukrainian,0,0,0
+GHA,Ghana,yes,pro-Ukrainian,0,0,0
+GIN,Guinea,absent,absent,0,0,0
+GMB,Gambia,yes,pro-Ukrainian,0,0,0
+GNB,Guinea-Bissau,absent,absent,0,0,0
+GNQ,Equatorial Guinea,abstain,non-aligned,0,0,0
+GRC,Greece,yes,pro-Ukrainian,1,0,0
+GRD,Grenada,yes,pro-Ukrainian,0,0,0
+GTM,Guatemala,yes,pro-Ukrainian,0,0,0
+GUY,Guyana,yes,pro-Ukrainian,0,0,0
+HND,Honduras,yes,pro-Ukrainian,0,0,0
+HRV,Croatia,yes,pro-Ukrainian,1,0,0
+HTI,Haiti,yes,pro-Ukrainian,0,0,0
+HUN,Hungary,yes,pro-Ukrainian,1,1,0
+IDN,Indonesia,yes,pro-Ukrainian,0,0,0
+IND,India,abstain,non-aligned,0,1,0
+IRL,Ireland,yes,pro-Ukrainian,1,0,0
+IRN,Iran,abstain,non-aligned,0,0,1
+IRQ,Iraq,abstain,non-aligned,0,0,0
+ISL,Iceland,yes,pro-Ukrainian,0,0,0
+ISR,Israel,yes,pro-Ukrainian,0,0,0
+ITA,Italy,yes,pro-Ukrainian,1,0,0
+JAM,Jamaica,yes,pro-Ukrainian,0,0,0
+JOR,Jordan,yes,pro-Ukrainian,0,0,0
+JPN,Japan,yes,pro-Ukrainian,0,0,0
+KAZ,Kazakhstan,abstain,non-aligned,0,0,0
+KEN,Kenya,yes,pro-Ukrainian,0,0,0
+KGZ,Kyrgyzstan,abstain,non-aligned,0,0,0
+KHM,Cambodia,yes,pro-Ukrainian,0,0,0
+KIR,Kiribati,yes,pro-Ukrainian,0,0,0
+KNA,Saint Kitts and Nevis,yes,pro-Ukrainian,0,0,0
+KOR,South Korea,yes,pro-Ukrainian,0,0,0
+KWT,Kuwait,yes,pro-Ukrainian,0,0,0
+LAO,Laos,abstain,non-aligned,0,0,0
+LBN,Lebanon,yes,pro-Ukrainian,0,0,0
+LBR,Liberia,yes,pro-Ukrainian,0,0,0
+LBY,Libya,yes,pro-Ukrainian,0,0,0
+LCA,Saint Lucia,yes,pro-Ukrainian,0,0,0
+LIE,Liechtenstein,yes,pro-Ukrainian,0,0,0
+LKA,Sri Lanka,abstain,non-aligned,0,0,0
+LSO,Lesotho,yes,pro-Ukrainian,0,0,0
+LTU,Lithuania,yes,pro-Ukrainian,1,0,0
+LUX,Luxembourg,yes,pro-Ukrainian,1,0,0
+LVA,Latvia,yes,pro-Ukrainian,1,0,0
+MAR,Morocco,absent,absent,0,0,0
+MCO,Monaco,yes,pro-Ukrainian,0,0,0
+MDA,Moldova,yes,pro-Ukrainian,0,0,0
+MDG,Madagascar,abstain,non-aligned,0,0,0
+MDV,Maldives,yes,pro-Ukrainian,0,0,0
+MEX,Mexico,yes,pro-Ukrainian,0,0,0
+MHL,Marshall Islands,yes,pro-Ukrainian,0,0,0
+MKD,North Macedonia,yes,pro-Ukrainian,0,0,0
+MLI,Mali,abstain,non-aligned,0,0,0
+MLT,Malta,yes,pro-Ukrainian,1,0,0
+MMR,Myanmar,yes,pro-Ukrainian,0,0,0
+MNE,Montenegro,yes,pro-Ukrainian,0,0,0
+MNG,Mongolia,abstain,non-aligned,0,0,0
+MOZ,Mozambique,abstain,non-aligned,0,0,0
+MRT,Mauritania,yes,pro-Ukrainian,0,0,0
+MUS,Mauritius,yes,pro-Ukrainian,0,0,0
+MWI,Malawi,yes,pro-Ukrainian,0,0,0
+MYS,Malaysia,yes,pro-Ukrainian,0,0,0
+NAM,Namibia,abstain,non-aligned,0,0,0
+NER,Niger,yes,pro-Ukrainian,0,0,0
+NGA,Nigeria,yes,pro-Ukrainian,0,0,0
+NIC,Nicaragua,abstain,non-aligned,0,0,0
+NLD,Netherlands,yes,pro-Ukrainian,1,0,0
+NOR,Norway,yes,pro-Ukrainian,0,0,0
+NPL,Nepal,yes,pro-Ukrainian,0,0,0
+NRU,Nauru,yes,pro-Ukrainian,0,0,0
+NZL,New Zealand,yes,pro-Ukrainian,0,0,0
+OMN,Oman,yes,pro-Ukrainian,0,0,0
+PAK,Pakistan,abstain,non-aligned,0,0,0
+PAN,Panama,yes,pro-Ukrainian,0,0,0
+PER,Peru,yes,pro-Ukrainian,0,0,0
+PHL,Philippines,yes,pro-Ukrainian,0,0,0
+PLW,Palau,yes,pro-Ukrainian,0,0,0
+PNG,Papua New Guinea,yes,pro-Ukrainian,0,0,0
+POL,Poland,yes,pro-Ukrainian,1,0,0
+PRK,North Korea,no,pro-Russian,0,0,1
+PRT,Portugal,yes,pro-Ukrainian,1,0,0
+PRY,Paraguay,yes,pro-Ukrainian,0,0,0
+QAT,Qatar,yes,pro-Ukrainian,0,0,0
+ROU,Romania,yes,pro-Ukrainian,1,0,0
+RUS,Russia,no,pro-Russian,0,0,0
+RWA,Rwanda,yes,pro-Ukrainian,0,0,0
+SAU,Saudi Arabia,yes,pro-Ukrainian,0,1,0
+SDN,Sudan,abstain,non-aligned,0,0,0
+SEN,Senegal,abstain,non-aligned,0,0,0
+SGP,Singapore,yes,pro-Ukrainian,0,0,0
+SLB,Solomon Islands,yes,pro-Ukrainian,0,0,0
+SLE,Sierra Leone,yes,pro-Ukrainian,0,0,0
+SLV,El Salvador,abstain,non-aligned,0,0,0
+SMR,San Marino,yes,pro-Ukrainian,0,0,0
+SOM,Somalia,yes,pro-Ukrainian,0,0,0
+SRB,Serbia,yes,pro-Ukrainian,0,0,0
+SSD,South Sudan,abstain,non-aligned,0,0,0
+STP,São Tomé and Príncipe,yes,pro-Ukrainian,0,0,0
+SUR,Suriname,yes,pro-Ukrainian,0,0,0
+SVK,Slovakia,yes,pro-Ukrainian,1,0,0
+SVN,Slovenia,yes,pro-Ukrainian,1,0,0
+SWE,Sweden,yes,pro-Ukrainian,1,0,0
+SWZ,Eswatini,absent,absent,0,0,0
+SYC,Seychelles,yes,pro-Ukrainian,0,0,0
+SYR,Syria,no,pro-Russian,0,0,0
+TCD,Chad,yes,pro-Ukrainian,0,0,0
+TGO,Togo,absent,absent,0,0,0
+THA,Thailand,yes,pro-Ukrainian,0,0,0
+TJK,Tajikistan,abstain,non-aligned,0,0,0
+TKM,Turkmenistan,absent,absent,0,0,0
+TLS,Timor-Leste,yes,pro-Ukrainian,0,0,0
+TON,Tonga,yes,pro-Ukrainian,0,0,0
+TTO,Trinidad and Tobago,yes,pro-Ukrainian,0,0,0
+TUN,Tunisia,yes,pro-Ukrainian,0,0,0
+TUR,Turkey,yes,pro-Ukrainian,0,1,0
+TUV,Tuvalu,yes,pro-Ukrainian,0,0,0
+TZA,Tanzania,abstain,non-aligned,0,0,0
+UGA,Uganda,abstain,non-aligned,0,0,0
+UKR,Ukraine,yes,pro-Ukrainian,0,0,0
+URY,Uruguay,yes,pro-Ukrainian,0,0,0
+USA,United States,yes,pro-Ukrainian,0,0,0
+UZB,Uzbekistan,absent,absent,0,0,0
+VCT,Saint Vincent and the Grenadines,yes,pro-Ukrainian,0,0,0
+VEN,Venezuela,absent,absent,0,0,0
+VNM,Vietnam,abstain,non-aligned,0,0,0
+VUT,Vanuatu,yes,pro-Ukrainian,0,0,0
+WSM,Samoa,yes,pro-Ukrainian,0,0,0
+YEM,Yemen,yes,pro-Ukrainian,0,0,0
+ZAF,South Africa,abstain,non-aligned,0,1,0
+ZMB,Zambia,yes,pro-Ukrainian,0,0,0
+ZWE,Zimbabwe,abstain,non-aligned,0,0,0

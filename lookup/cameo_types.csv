@@ -1,0 +1,17 @@
+prefix,type,label
+013,supportive,Make optimistic comment
+018,supportive,Make empathetic comment
+019,supportive,Express accord
+03,supportive,Express intent to cooperate (all 03x codes)
+051,supportive,Praise or endorse
+052,supportive,Defend verbally
+053,supportive,Rally support on behalf of
+02,appeal,Make an appeal or request (all 02x codes)
+045,appeal,Mediate
+046,appeal,Engage in negotiation
+10,critical,Demand (all 10x codes)
+11,critical,Disapprove (all 11x codes: incl. 111 criticize; 112 accuse; 114 complain officially)
+12,critical,Reject (all 12x codes)
+13,critical,Threaten (all 13x codes)
+010,other_010,Make statement (not specified)
+01,other_01x,Other public statements (011 012 014 015 016 017) - outside the types
