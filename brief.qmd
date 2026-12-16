@@ -98,7 +98,7 @@ read_csv("data/lookup/cameo_types.csv", show_col_types = FALSE) |>
 read_csv("data/lookup/periods.csv", show_col_types = FALSE) |> kable()
 ```
 
-UN General Assembly votes are a standard measure of alignment (Bailey, Strezhnev & Voeten, 2017). Data queried in the BigQuery sandbox. Full SQL in `sql/01_daily_counts.sql`. Total scan: 12.8 GB for the counts (sum of the 50 monthly dry-run estimates in `data/raw/pull_log.csv`) and 42 GB for the hand-check events. The confidence check (`sql/03_handcheck_confidence.sql`, `sql/04_daily_counts_conf.sql`) scanned [N] GB for the hand-checked events and [N] GB for the monthly counts. 97% of the targets are the state or its government. The remaining 19 UN member states have no classified statements in the data.
+UN General Assembly votes are a standard measure of alignment (Bailey, Strezhnev & Voeten, 2017). Data queried in the BigQuery sandbox. Full SQL in `sql/01_daily_counts.sql`. Total scan: 12.8 GB for the counts (sum of the 50 monthly dry-run estimates in `data/raw/pull_log.csv`) and 42 GB for the hand-check events. 97% of the targets are the state or its government. The remaining 19 UN member states have no classified statements in the data.
 :::
 
 ## Findings
@@ -259,7 +259,7 @@ North Korea's score toward Russia goes from +0.18 in war year 1 to +0.60 in war 
 ::: {.callout-note collapse="true"}
 ## Timing: 3-month net scores
 
-Three-month scores put North Korea's jump toward Russia in late May to August 2023 (42 statements, net +0.86), around the Shoigu visit, before the Kim–Putin summit and more than a year before the June 2024 treaty.
+Three-month scores put North Korea's jump toward Russia in late May to August 2023 (42 statements, net +0.86), around the Shoigu visit, before the Kim–Putin summit and more than a year before the June 2024 treaty. China's Russia score dips at the beginning of the invasion, Iran's during the islands dispute (Y2 Q3).
 
 ```{r fig-timing}
 #| fig-cap: "**Net scores in 3-month bins** from 24 February 2021, four per war year (root events; same rules as the main measure). Faint points: fewer than 10 statements. North Korea toward Ukraine is unreliable (hand-check). Made by `R/04_timing.R`."
